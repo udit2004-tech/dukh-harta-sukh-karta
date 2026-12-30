@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="S logo">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6d365"/><stop offset=".45" stop-color="#d4af37"/>
+      <stop offset=".75" stop-color="#fff2b0"/><stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d91"/><stop offset="1" stop-color="#06265e"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#navy)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="13" y="13" width="94" height="94" rx="20" fill="none" stroke="#d4af37" stroke-opacity=".45" stroke-width="1.5"/>
+  <text x="60" y="86" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="72" font-weight="700" fill="url(#gold)">S</text>
+  <circle cx="90" cy="30" r="3" fill="#f6d365"/>
+  <path d="M90 20v20M80 30h20" stroke="#f6d365" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

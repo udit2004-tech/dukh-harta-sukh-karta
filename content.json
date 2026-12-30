@@ -1,0 +1,2028 @@
+{
+ "categories": [
+  {
+   "id": "tech",
+   "name": "Tech Safety",
+   "icon": "🛡️",
+   "desc": "Fraud, phishing, hacking and privacy help."
+  },
+  {
+   "id": "career",
+   "name": "Career & Jobs",
+   "icon": "💼",
+   "desc": "Jobs, interviews, resume and freelancing."
+  },
+  {
+   "id": "study",
+   "name": "Study & Skills",
+   "icon": "🎓",
+   "desc": "Roadmaps and practical learning plans."
+  },
+  {
+   "id": "money",
+   "name": "Money & Finance",
+   "icon": "💰",
+   "desc": "Saving, banking, loans and budgets."
+  },
+  {
+   "id": "govt",
+   "name": "Government & Documents",
+   "icon": "🏛️",
+   "desc": "ID cards, certificates and schemes."
+  },
+  {
+   "id": "health",
+   "name": "Health",
+   "icon": "❤️",
+   "desc": "Daily health, sleep and digital balance."
+  },
+  {
+   "id": "daily",
+   "name": "Daily Life",
+   "icon": "🏠",
+   "desc": "Mobile, bills, shopping and travel."
+  },
+  {
+   "id": "mind",
+   "name": "Motivation",
+   "icon": "🌅",
+   "desc": "Focus, confidence and student life."
+  },
+  {
+   "id": "legal",
+   "name": "Legal & Rights",
+   "icon": "⚖️",
+   "desc": "FIR, RTI, legal aid and tenant rights."
+  },
+  {
+   "id": "business",
+   "name": "Business & Shop",
+   "icon": "🏪",
+   "desc": "Registration, GST and shop safety."
+  }
+ ],
+ "guides": [
+  {
+   "id": "upi-fraud",
+   "category": "tech",
+   "title": "Money Sent by UPI Fraud — What To Do First",
+   "summary": "Act in the first hour to improve the chance of stopping the money.",
+   "steps": [
+    "Call your bank and ask them to freeze or dispute the transaction. Note the reference number.",
+    "Call 1930, the national cyber fraud helpline, and report the amount, time and UPI ID.",
+    "File a complaint at cybercrime.gov.in and save the acknowledgement.",
+    "Change your UPI PIN and bank password from a safe device.",
+    "Keep screenshots, SMS and bank statements in one folder for the bank and police."
+   ],
+   "dont": "Do not pay a “recovery agent” who promises to return the money for a fee.",
+   "report": "1930 and cybercrime.gov.in"
+  },
+  {
+   "id": "fake-kyc",
+   "category": "tech",
+   "title": "Fake KYC or Account Block Message",
+   "summary": "Real banks do not ask for OTP, PIN or password by SMS link.",
+   "steps": [
+    "Do not click the link and do not call numbers in the message.",
+    "Open your official bank app yourself, or call the number on your bank card.",
+    "Check account status inside the official app only.",
+    "Report and block the sender, then delete the message.",
+    "Warn family members who may receive the same message."
+   ],
+   "dont": "Never share OTP, CVV, PIN or full card number with anyone.",
+   "report": "Your bank and 1930"
+  },
+  {
+   "id": "whatsapp-hack",
+   "category": "tech",
+   "title": "WhatsApp Account Hacked or Logged Out",
+   "summary": "Secure the account and warn your contacts quickly.",
+   "steps": [
+    "Open WhatsApp, register again with your number and enter the SMS code only in the app.",
+    "Turn on two-step verification in Settings, then Account.",
+    "Open Linked Devices and log out every device you do not recognise.",
+    "Tell close contacts not to send money if they get a request from your number.",
+    "Review profile photo, about text and blocked contacts."
+   ],
+   "dont": "Do not give the 6-digit code to any caller, even if they claim to be support.",
+   "report": "WhatsApp Help Centre in the app"
+  },
+  {
+   "id": "fake-job",
+   "category": "tech",
+   "title": "Fake Job or Internship Offer",
+   "summary": "A real employer does not charge money to give you a job.",
+   "steps": [
+    "Check the company name, official website and email domain.",
+    "Search the recruiter name plus the word “scam”.",
+    "Ask for a written offer on company letterhead before paying anything.",
+    "Never pay for training, laptop, ID card or security deposit before joining.",
+    "Report the post and save screenshots as proof."
+   ],
+   "dont": "Do not send Aadhaar, bank details or money to an unverified recruiter.",
+   "report": "1930 and the job platform report button"
+  },
+  {
+   "id": "password-2fa",
+   "category": "tech",
+   "title": "Strong Password and Two-Step Verification",
+   "summary": "One strong, unique password plus 2FA stops most account takeovers.",
+   "steps": [
+    "Use a long passphrase of at least 12 characters for email and banking.",
+    "Use a different password for every important account.",
+    "Turn on two-step verification for email, bank, WhatsApp and social accounts.",
+    "Save recovery codes offline in a safe place.",
+    "Review active sessions and log out unknown devices."
+   ],
+   "dont": "Do not reuse your date of birth, phone number or the same password everywhere.",
+   "report": "Account security settings of each service"
+  },
+  {
+   "id": "sim-swap",
+   "category": "tech",
+   "title": "SIM Suddenly Stops Working — SIM Swap Risk",
+   "summary": "No network plus bank alerts can mean your number was taken over.",
+   "steps": [
+    "Call your telecom operator from another phone and ask to block the SIM.",
+    "Call your bank and freeze mobile banking and UPI.",
+    "Visit the operator store with ID to get a genuine replacement SIM.",
+    "Change passwords for email and bank after the SIM is restored.",
+    "Report the incident on 1930 and keep the complaint number."
+   ],
+   "dont": "Do not ignore a sudden SIM failure if OTP messages also stop.",
+   "report": "Telecom operator, your bank and 1930"
+  },
+  {
+   "id": "deepfake",
+   "category": "tech",
+   "title": "AI Voice or Video Call Asking for Money",
+   "summary": "A familiar voice can now be copied by AI. Verify before paying.",
+   "steps": [
+    "Hang up and call the person back on their known number.",
+    "Ask a private question only the real person would know.",
+    "Agree a family code word for genuine emergencies.",
+    "Do not transfer money under time pressure.",
+    "Save the number and recording details and report the attempt."
+   ],
+   "dont": "Do not trust voice or face alone when money is requested urgently.",
+   "report": "1930"
+  },
+  {
+   "id": "resume",
+   "category": "career",
+   "title": "Resume That Gets Shortlisted",
+   "summary": "One clear page, real projects and numbers beat decoration.",
+   "steps": [
+    "Start with name, city, email, phone and LinkedIn or portfolio link.",
+    "Write a two-line summary matching the job you want.",
+    "List skills you can actually explain in an interview.",
+    "Describe projects with what you built, tools used and result.",
+    "Keep it to one page, check spelling, and save as PDF."
+   ],
+   "dont": "Do not copy skills or projects you cannot explain.",
+   "report": "Use the Resume template on this site"
+  },
+  {
+   "id": "interview",
+   "category": "career",
+   "title": "Interview Preparation in 7 Days",
+   "summary": "Prepare answers, projects and basics in a daily plan.",
+   "steps": [
+    "Day 1-2: revise core subject basics for the role.",
+    "Day 3: prepare “Tell me about yourself” in 90 seconds.",
+    "Day 4: practise explaining each project and your role.",
+    "Day 5: solve common aptitude and coding or domain questions.",
+    "Day 6: mock interview aloud. Day 7: documents, dress and route check."
+   ],
+   "dont": "Do not memorise answers word for word; understand them.",
+   "report": "Ask a friend or teacher for a mock interview"
+  },
+  {
+   "id": "linkedin",
+   "category": "career",
+   "title": "LinkedIn Profile for Students",
+   "summary": "A complete, honest profile helps recruiters find you.",
+   "steps": [
+    "Use a clear photo and a headline with your role and skills.",
+    "Write About in first person: what you study, build and want.",
+    "Add projects with links and what you learned.",
+    "Add education, certificates and skills you can prove.",
+    "Connect with classmates, teachers and people in your field, and post project updates."
+   ],
+   "dont": "Do not add fake jobs, fake certificates or copied achievements.",
+   "report": "LinkedIn Help Centre"
+  },
+  {
+   "id": "freelancing",
+   "category": "career",
+   "title": "Start Freelancing Without Getting Cheated",
+   "summary": "Begin small, agree scope in writing and take advance payment.",
+   "steps": [
+    "Pick one service you can deliver well, such as a website or poster.",
+    "Make 3 sample works and a simple price list.",
+    "Agree scope, deadline, revisions and payment in writing.",
+    "Take 30-50% advance for new clients; deliver final files after full payment.",
+    "Ask for a review and save the work in your portfolio."
+   ],
+   "dont": "Do not start large unpaid work on a promise of future payment.",
+   "report": "Report cheating on the platform where you found the client"
+  },
+  {
+   "id": "internship",
+   "category": "career",
+   "title": "Find a Genuine Internship",
+   "summary": "Use official channels and verify before sharing documents.",
+   "steps": [
+    "Search company career pages and your college placement cell first.",
+    "Check that the email domain matches the company.",
+    "Read the role, duration, stipend and location in writing.",
+    "Never pay a fee to get an internship.",
+    "Keep the offer letter and supervisor details safely."
+   ],
+   "dont": "Do not pay for a certificate-only internship with no real work.",
+   "report": "Your college placement cell"
+  },
+  {
+   "id": "python-roadmap",
+   "category": "study",
+   "title": "Python Roadmap for Beginners",
+   "summary": "Learn in order: basics, problem solving, then projects.",
+   "steps": [
+    "Weeks 1-2: variables, conditions, loops, functions and lists.",
+    "Weeks 3-4: dictionaries, files, errors and small programs daily.",
+    "Month 2: OOP basics, modules and one mini project.",
+    "Month 3: web or data basics and a portfolio project on GitHub.",
+    "Practise 30 minutes daily and revise weekly instead of only watching videos."
+   ],
+   "dont": "Do not jump to advanced frameworks before the basics are clear.",
+   "report": "Use the Study Planner template on this site"
+  },
+  {
+   "id": "english-speaking",
+   "category": "study",
+   "title": "Improve English Speaking in 30 Days",
+   "summary": "Short daily speaking beats long grammar-only study.",
+   "steps": [
+    "Speak aloud for 15 minutes daily about your day.",
+    "Learn 5 useful sentences a day and use them the same day.",
+    "Watch one short English video and repeat lines aloud.",
+    "Record yourself weekly and note repeated mistakes.",
+    "Find one speaking partner or group and stay consistent."
+   ],
+   "dont": "Do not wait to become perfect before you start speaking.",
+   "report": "Your school, college or local library group"
+  },
+  {
+   "id": "exam-focus",
+   "category": "study",
+   "title": "Study Focus and Revision Plan",
+   "summary": "A timetable with revision dates prevents last-day panic.",
+   "steps": [
+    "List subjects and mark weak topics honestly.",
+    "Study in 50-minute blocks with 10-minute breaks.",
+    "Revise after 1 day, 3 days and 7 days.",
+    "Solve previous papers under time limits.",
+    "Sleep properly before the exam; keep documents ready."
+   ],
+   "dont": "Do not study all night and skip sleep before the exam.",
+   "report": "Talk to your teacher if you feel stuck"
+  },
+  {
+   "id": "emi",
+   "category": "money",
+   "title": "Loan EMI — Check Before You Borrow",
+   "summary": "Know the total interest, not only the monthly EMI.",
+   "steps": [
+    "Use the EMI calculator on this site with amount, rate and months.",
+    "Compare total interest across lenders, not only EMI.",
+    "Check processing fees, late fees and prepayment charges.",
+    "Keep EMI below about 30% of monthly income if possible.",
+    "Read the agreement and keep a copy before signing."
+   ],
+   "dont": "Do not borrow to repay another loan without a written plan.",
+   "report": "Your bank and RBI complaint portal if mis-sold"
+  },
+  {
+   "id": "budget",
+   "category": "money",
+   "title": "50-30-20 Budget for Students and Families",
+   "summary": "A simple split makes saving automatic.",
+   "steps": [
+    "Use the Budget calculator on this site with your monthly income.",
+    "Aim near 50% needs, 30% wants and 20% savings or debt payment.",
+    "Track spending for one month in a notebook or app.",
+    "Move savings on salary or allowance day, not at month end.",
+    "Review and adjust the split to your real rent and fees."
+   ],
+   "dont": "Do not copy the split blindly if rent or fees are higher; adjust honestly.",
+   "report": "Use the Budget Planner template on this site"
+  },
+  {
+   "id": "bank-charge",
+   "category": "money",
+   "title": "Unknown Bank Charge or Deduction",
+   "summary": "Find the reason in writing before accepting the charge.",
+   "steps": [
+    "Check the statement narration, date and reference number.",
+    "Call the bank or visit the branch and ask for the charge breakup.",
+    "If it is wrong, raise a written complaint and note the ticket number.",
+    "Escalate to the bank nodal officer if not resolved in time.",
+    "Keep statements and replies until the money is resolved."
+   ],
+   "dont": "Do not share OTP with anyone claiming to reverse a charge.",
+   "report": "Your bank, then RBI Ombudsman if unresolved"
+  },
+  {
+   "id": "aadhaar-update",
+   "category": "govt",
+   "title": "Aadhaar Address or Mobile Update",
+   "summary": "Use official centres and keep the acknowledgement slip.",
+   "steps": [
+    "Check what document proof is accepted for your update.",
+    "Book or visit an official Aadhaar Seva Kendra or authorised centre.",
+    "Carry original documents and check the printed details before leaving.",
+    "Keep the update acknowledgement number safely.",
+    "Download the updated e-Aadhaar only from uidai.gov.in after approval."
+   ],
+   "dont": "Do not give Aadhaar copies to unknown shops or websites.",
+   "report": "UIDAI helpline 1947"
+  },
+  {
+   "id": "pan-card",
+   "category": "govt",
+   "title": "Apply or Correct a PAN Card",
+   "summary": "Apply only on official portals and match your ID details.",
+   "steps": [
+    "Use the official NSDL or UTIITSL PAN portal.",
+    "Fill name and date of birth exactly as in your ID proof.",
+    "Upload clear documents and pay only the official fee shown.",
+    "Save the acknowledgement number to track status.",
+    "Check the delivered card and report errors quickly."
+   ],
+   "dont": "Do not pay extra to agents who promise instant PAN on WhatsApp.",
+   "report": "Official PAN portal helpdesk"
+  },
+  {
+   "id": "voter-id",
+   "category": "govt",
+   "title": "Voter ID Registration",
+   "summary": "Register early so your name appears in the electoral roll.",
+   "steps": [
+    "Check eligibility and keep age and address proof ready.",
+    "Apply on the official Voters Service Portal or through your BLO.",
+    "Fill details exactly as in your documents.",
+    "Track the application reference number.",
+    "Verify your name in the electoral roll before election day."
+   ],
+   "dont": "Do not pay anyone to add your name to the voter list.",
+   "report": "Election Commission helpline 1950"
+  },
+  {
+   "id": "passport",
+   "category": "govt",
+   "title": "Passport Application Basics",
+   "summary": "Correct documents and appointment preparation save repeat visits.",
+   "steps": [
+    "Apply on passportindia.gov.in and fill details carefully.",
+    "Book the appointment and note documents required for your case.",
+    "Carry originals plus copies and reach on time.",
+    "Complete police verification honestly with correct address history.",
+    "Track status on the official portal using your file number."
+   ],
+   "dont": "Do not use agents who promise a passport without verification.",
+   "report": "Passport Seva helpline 1800-258-1800"
+  },
+  {
+   "id": "sleep",
+   "category": "health",
+   "title": "Fix Your Sleep Routine",
+   "summary": "Regular wake time is the strongest sleep habit.",
+   "steps": [
+    "Wake up at the same time daily, including weekends.",
+    "Get daylight and movement in the morning.",
+    "Stop heavy screens and caffeine in the evening.",
+    "Keep the room dark, cool and quiet.",
+    "If sleep problems continue for weeks, consult a doctor."
+   ],
+   "dont": "Do not self-medicate with sleeping pills.",
+   "report": "A qualified doctor; Tele-MANAS 14416 for mental health support"
+  },
+  {
+   "id": "eye-care",
+   "category": "health",
+   "title": "Eye Strain from Phone and Study",
+   "summary": "The 20-20-20 rule gives your eyes regular rest.",
+   "steps": [
+    "Every 20 minutes, look at something far for 20 seconds.",
+    "Keep screen brightness close to room light.",
+    "Hold the phone at a comfortable distance and blink often.",
+    "Use proper light while reading; avoid reading in darkness.",
+    "Get an eye check if headache or blur continues."
+   ],
+   "dont": "Do not ignore persistent pain, redness or vision change.",
+   "report": "An eye specialist"
+  },
+  {
+   "id": "digital-addiction",
+   "category": "health",
+   "title": "Reduce Phone Addiction",
+   "summary": "Make the phone less available and the day more structured.",
+   "steps": [
+    "Check screen time and identify your top 3 time-wasting apps.",
+    "Turn off non-essential notifications.",
+    "Keep the phone outside the study and sleep area.",
+    "Fix two phone-free blocks daily and fill them with a real activity.",
+    "Review progress weekly without guilt; adjust one habit at a time."
+   ],
+   "dont": "Do not rely only on willpower; change the environment.",
+   "report": "Tele-MANAS 14416 if it affects daily life"
+  },
+  {
+   "id": "electricity-bill",
+   "category": "daily",
+   "title": "Electricity Bill Suddenly High",
+   "summary": "Check meter reading and appliance use before paying blindly.",
+   "steps": [
+    "Compare the bill units and meter reading with your meter photo.",
+    "Check for estimated reading, arrears or tariff change.",
+    "List heavy appliances and hours of use.",
+    "Raise a complaint with the distribution company and note the number.",
+    "Keep past bills to show the pattern."
+   ],
+   "dont": "Do not pay a stranger who offers to “reduce” your bill for cash.",
+   "report": "Your electricity distribution company helpline"
+  },
+  {
+   "id": "online-shopping",
+   "category": "daily",
+   "title": "Online Shopping Refund Not Received",
+   "summary": "Use order proof and escalate inside the platform first.",
+   "steps": [
+    "Save order ID, payment proof and return pickup receipt.",
+    "Check the refund timeline shown in the app.",
+    "Raise a ticket in the app and note the ticket number.",
+    "If paid by card or UPI, ask your bank about chargeback options.",
+    "Escalate on the National Consumer Helpline if unresolved."
+   ],
+   "dont": "Do not click refund links sent on WhatsApp or SMS.",
+   "report": "National Consumer Helpline 1915"
+  },
+  {
+   "id": "mobile-slow",
+   "category": "daily",
+   "title": "Phone Slow or Storage Full",
+   "summary": "Free space and remove heavy apps before buying a new phone.",
+   "steps": [
+    "Check storage and delete duplicate videos and downloads.",
+    "Clear cache of heavy apps; uninstall unused apps.",
+    "Move photos to a backup you control, then delete local copies.",
+    "Update the system and restart the phone.",
+    "If still slow, back up data before any factory reset."
+   ],
+   "dont": "Do not install “cleaner” apps from unknown links.",
+   "report": "Official service centre of your phone brand"
+  },
+  {
+   "id": "overthinking",
+   "category": "mind",
+   "title": "Overthinking and Low Confidence",
+   "summary": "Write the problem down and take one small action.",
+   "steps": [
+    "Write what is worrying you in plain words.",
+    "Separate what you control from what you do not.",
+    "Pick one small action you can finish today.",
+    "Limit news and comparison scrolling for a set time.",
+    "Talk to a trusted person; seek help if it affects sleep or study."
+   ],
+   "dont": "Do not compare your full life with someone else’s highlight posts.",
+   "report": "Tele-MANAS 14416"
+  },
+  {
+   "id": "procrastination",
+   "category": "mind",
+   "title": "Stop Procrastinating — 2 Minute Start",
+   "summary": "Starting tiny breaks the resistance to begin.",
+   "steps": [
+    "Choose one task and make the first step take under 2 minutes.",
+    "Keep phone away for the first 25 minutes.",
+    "Work in short blocks and tick off each block.",
+    "Reward completion, not perfection.",
+    "Plan tomorrow’s first task before sleeping."
+   ],
+   "dont": "Do not wait for motivation before starting.",
+   "report": "A friend or study partner for accountability"
+  },
+  {
+   "id": "online-fir",
+   "category": "legal",
+   "title": "File an Online FIR or Police Complaint",
+   "summary": "Keep facts clear, short and supported by proof.",
+   "steps": [
+    "Write date, time, place, people involved and what happened, in order.",
+    "Attach ID and evidence such as screenshots or bills.",
+    "Use your state police online portal or visit the police station.",
+    "Ask for the FIR or complaint number and a copy.",
+    "Follow up with that number; escalate to senior officers if refused."
+   ],
+   "dont": "Do not add false details or exaggerate; it weakens your case.",
+   "report": "Emergency 112; your local police station"
+  },
+  {
+   "id": "rti",
+   "category": "legal",
+   "title": "File an RTI Application",
+   "summary": "Ask specific questions to get useful government information.",
+   "steps": [
+    "Identify the public authority that holds the information.",
+    "Write clear, numbered questions; avoid asking for opinions.",
+    "Pay the prescribed fee by the official method.",
+    "Keep the registration number and date.",
+    "File first appeal if no reply in the prescribed time."
+   ],
+   "dont": "Do not ask for personal data of other citizens through RTI.",
+   "report": "Central Information Commission guidance"
+  },
+  {
+   "id": "legal-aid",
+   "category": "legal",
+   "title": "Free Legal Aid",
+   "summary": "Eligible citizens can get free legal services through legal services authorities.",
+   "steps": [
+    "Contact your District Legal Services Authority.",
+    "Carry ID and documents related to your case.",
+    "Explain the problem briefly and ask about eligibility.",
+    "Note the advocate or help desk details given to you.",
+    "Keep copies of every paper you submit."
+   ],
+   "dont": "Do not pay middlemen for free legal aid.",
+   "report": "NALSA helpline 15100"
+  },
+  {
+   "id": "tenant-rights",
+   "category": "legal",
+   "title": "Tenant and Rent Deposit Dispute",
+   "summary": "Written agreement and payment proof protect both sides.",
+   "steps": [
+    "Keep the rent agreement, receipts and deposit proof safely.",
+    "Communicate deposit return requests in writing.",
+    "Photograph the house condition at entry and exit.",
+    "Try mediation through local authorities if talks fail.",
+    "Take legal advice before withholding rent or vacating suddenly."
+   ],
+   "dont": "Do not sign a blank or unread agreement.",
+   "report": "District Legal Services Authority, 15100"
+  },
+  {
+   "id": "udyam",
+   "category": "business",
+   "title": "Free Udyam Registration for Small Business",
+   "summary": "Register your micro or small business on the official portal.",
+   "steps": [
+    "Keep Aadhaar and business details ready.",
+    "Apply only on udyamregistration.gov.in.",
+    "Fill activity, address and bank details carefully.",
+    "Download and save the Udyam certificate.",
+    "Update details if your business address or activity changes."
+   ],
+   "dont": "Udyam registration is free; do not pay fake websites.",
+   "report": "Udyam portal helpdesk"
+  },
+  {
+   "id": "gst-basics",
+   "category": "business",
+   "title": "GST Basics for a Small Shop",
+   "summary": "Know registration limits, invoices and filing dates.",
+   "steps": [
+    "Check if your turnover or business type requires GST registration.",
+    "Register on gst.gov.in with PAN and business proof.",
+    "Issue proper tax invoices and keep purchase bills.",
+    "File returns by due dates to avoid late fees.",
+    "Take help from a qualified tax professional for your case."
+   ],
+   "dont": "Do not buy or sell using another person’s GST number.",
+   "report": "GST helpdesk 1800-103-4786"
+  },
+  {
+   "id": "google-business",
+   "category": "business",
+   "title": "Google Business Profile for Your Shop",
+   "summary": "A correct profile helps nearby customers find and trust you.",
+   "steps": [
+    "Create the profile with exact shop name, category and address.",
+    "Add correct phone, timings and photos of the shop.",
+    "Verify the business by the method Google offers.",
+    "Reply to reviews politely and update holiday timings.",
+    "Never post customer phone numbers or private details publicly."
+   ],
+   "dont": "Do not buy fake reviews; it can get the profile suspended.",
+   "report": "Google Business Profile Help Centre"
+  },
+  {
+   "id": "shop-upi",
+   "category": "business",
+   "title": "Shop UPI Payment Safety",
+   "summary": "Confirm payment in your own app, not the customer screenshot.",
+   "steps": [
+    "Keep a printed QR with your shop name displayed.",
+    "Check the success message and amount in your own UPI or bank app.",
+    "Turn on sound alerts for payments if available.",
+    "Train staff never to share OTP or PIN.",
+    "Reconcile daily UPI totals with your sales register."
+   ],
+   "dont": "A screenshot is not proof of payment.",
+   "report": "Your bank and 1930 for fraud"
+  }
+ ],
+ "templates": [
+  {
+   "id": "resume",
+   "name": "Resume Template",
+   "desc": "One-page student and fresher resume."
+  },
+  {
+   "id": "cover-letter",
+   "name": "Cover Letter",
+   "desc": "Short cover letter for a job application."
+  },
+  {
+   "id": "resignation",
+   "name": "Resignation Letter",
+   "desc": "Polite resignation with notice period."
+  },
+  {
+   "id": "leave",
+   "name": "Leave Application",
+   "desc": "Leave request for school, college or office."
+  },
+  {
+   "id": "rti",
+   "name": "RTI Application",
+   "desc": "RTI format with numbered questions."
+  },
+  {
+   "id": "police-complaint",
+   "name": "Police Complaint",
+   "desc": "Clear complaint format with facts and proof list."
+  },
+  {
+   "id": "budget-planner",
+   "name": "Budget Planner",
+   "desc": "Monthly 50-30-20 budget sheet."
+  },
+  {
+   "id": "study-planner",
+   "name": "Study Planner",
+   "desc": "Weekly study and revision planner."
+  }
+ ],
+ "templateBodies": {
+  "resume": "YOUR NAME\nCity | your.email@example.com | +91-XXXXXXXXXX | LinkedIn/Portfolio\n\nSUMMARY\nStudent/fresher skilled in [skills], seeking [role]. Built [project] using [tools].\n\nSKILLS\n- Skill 1\n- Skill 2\n- Skill 3\n\nPROJECTS\nProject Name — what you built, tools used, result/link.\n\nEDUCATION\nDegree, College, Year, Score\n\nCERTIFICATES\nCertificate name, issuer, year\n",
+  "cover-letter": "Date: [DD/MM/YYYY]\nTo,\nThe Hiring Manager\n[Company Name]\n\nSubject: Application for [Job Title]\n\nRespected Sir/Madam,\nI am applying for [Job Title]. My skills in [skills] and project work in [project] match this role. I would welcome an interview to explain how I can contribute.\n\nThank you for your time.\n\nSincerely,\n[Your Name]\n[Phone] | [Email]\n",
+  "resignation": "Date: [DD/MM/YYYY]\nTo,\n[Manager Name]\n[Company Name]\n\nSubject: Resignation from the post of [Your Role]\n\nRespected Sir/Madam,\nI resign from my position, with my last working day on [date] as per my notice period. Thank you for the opportunities and guidance. I will complete my handover properly.\n\nSincerely,\n[Your Name]\n",
+  "leave": "Date: [DD/MM/YYYY]\nTo,\n[Principal/Manager Name]\n[School/College/Company]\n\nSubject: Leave application from [start date] to [end date]\n\nRespected Sir/Madam,\nI request leave for [reason] from [start] to [end]. I will complete pending work before/after leave as guided. Kindly grant me leave.\n\nThank you.\n[Your Name] | [Class/Department] | [Phone]\n",
+  "rti": "To,\nThe Public Information Officer\n[Department Name and Address]\n\nSubject: Application under the Right to Information Act\n\nSir/Madam,\nPlease provide the following information:\n1. [Specific question 1]\n2. [Specific question 2]\n3. [Specific question 3]\n\nI have paid the prescribed fee by [method, reference].\n\nName: [Your Name]\nAddress: [Postal address]\nPhone: [Phone]  Date: [Date]  Signature: ______\n",
+  "police-complaint": "To,\nThe Station House Officer\n[Police Station Name]\n\nSubject: Complaint regarding [short subject]\n\nSir/Madam,\nOn [date] at [time], at [place], the following happened:\n[Write facts in order. Mention names/numbers only if known.]\n\nLoss/damage: [details]\nEvidence attached: [screenshots/bills/photos list]\n\nI request you to register my complaint/FIR and take necessary action.\n\nName: [Your Name]\nAddress: [Address]\nPhone: [Phone]  Date: [Date]  Signature: ______\n",
+  "budget-planner": "MONTHLY BUDGET PLANNER\nIncome: ______\n\nNEEDS (target 50%)\nRent ____  Food ____  Travel ____  Bills ____  Fees ____\n\nWANTS (target 30%)\nEating out ____  Shopping ____  Subscriptions ____\n\nSAVINGS / DEBT (target 20%)\nSavings ____  Loan payment ____\n\nReview: What will I reduce next month? ____________\n",
+  "study-planner": "WEEKLY STUDY PLANNER\nGoal of the week: ____________\n\nMon: Subject ____ Topic ____ Revision date ____\nTue: Subject ____ Topic ____ Revision date ____\nWed: Subject ____ Topic ____ Revision date ____\nThu: Subject ____ Topic ____ Revision date ____\nFri: Subject ____ Topic ____ Revision date ____\nSat: Mock test / weak topics ____________\nSun: Revision + plan next week ____________\n"
+ },
+ "helplines": [
+  {
+   "name": "Emergency",
+   "number": "112",
+   "desc": "Police, fire and medical emergency"
+  },
+  {
+   "name": "Cyber Fraud",
+   "number": "1930",
+   "desc": "Online money fraud reporting"
+  },
+  {
+   "name": "Women Helpline",
+   "number": "1091",
+   "desc": "Help for women in distress"
+  },
+  {
+   "name": "Child Helpline",
+   "number": "1098",
+   "desc": "Help for children"
+  },
+  {
+   "name": "Ambulance",
+   "number": "108",
+   "desc": "Medical emergency ambulance"
+  },
+  {
+   "name": "Tele-MANAS",
+   "number": "14416",
+   "desc": "Mental health support"
+  },
+  {
+   "name": "Free Legal Aid (NALSA)",
+   "number": "15100",
+   "desc": "Legal services authority"
+  },
+  {
+   "name": "Senior Citizens",
+   "number": "14567",
+   "desc": "Elder helpline"
+  },
+  {
+   "name": "Railway Enquiry",
+   "number": "139",
+   "desc": "Train and railway help"
+  },
+  {
+   "name": "Consumer Helpline",
+   "number": "1915",
+   "desc": "Consumer complaints"
+  }
+ ],
+ "scamPatterns": [
+  {
+   "pattern": "otp",
+   "flags": "i",
+   "reason": "Asks for or mentions OTP"
+  },
+  {
+   "pattern": "\\bpin\\b",
+   "flags": "i",
+   "reason": "Mentions PIN"
+  },
+  {
+   "pattern": "cvv",
+   "flags": "i",
+   "reason": "Mentions CVV"
+  },
+  {
+   "pattern": "kyc",
+   "flags": "i",
+   "reason": "KYC pressure"
+  },
+  {
+   "pattern": "account.*(block|suspend|freeze|close)",
+   "flags": "i",
+   "reason": "Threatens account block/suspension"
+  },
+  {
+   "pattern": "click.*(link|here)",
+   "flags": "i",
+   "reason": "Pressures you to click a link"
+  },
+  {
+   "pattern": "bit\\.ly|tinyurl|t\\.co\\/",
+   "flags": "i",
+   "reason": "Shortened link hides the real address"
+  },
+  {
+   "pattern": "urgent|immediately|within \\d+ (hour|minute)",
+   "flags": "i",
+   "reason": "Creates urgency"
+  },
+  {
+   "pattern": "lottery|prize|winner|won",
+   "flags": "i",
+   "reason": "Lottery or prize claim"
+  },
+  {
+   "pattern": "free.*(gift|money|iphone|recharge)",
+   "flags": "i",
+   "reason": "Too-good free offer"
+  },
+  {
+   "pattern": "pay.*(fee|charge|deposit).* (job|join|training)",
+   "flags": "i",
+   "reason": "Fee demanded for a job"
+  },
+  {
+   "pattern": "work from home.*earn|earn.*per day",
+   "flags": "i",
+   "reason": "Unrealistic earning claim"
+  },
+  {
+   "pattern": "investment.*(double|guaranteed|profit)",
+   "flags": "i",
+   "reason": "Guaranteed investment profit"
+  },
+  {
+   "pattern": "crypto|bitcoin.*profit",
+   "flags": "i",
+   "reason": "Crypto profit promise"
+  },
+  {
+   "pattern": "bank.*(password|details)",
+   "flags": "i",
+   "reason": "Asks for bank password/details"
+  },
+  {
+   "pattern": "aadhaar.*(share|send|photo)",
+   "flags": "i",
+   "reason": "Asks to share Aadhaar"
+  },
+  {
+   "pattern": "pan card.*(share|send)",
+   "flags": "i",
+   "reason": "Asks to share PAN card"
+  },
+  {
+   "pattern": "download.*(app|apk)",
+   "flags": "i",
+   "reason": "Asks to download an app/APK"
+  },
+  {
+   "pattern": "screen.*share|anydesk|teamviewer",
+   "flags": "i",
+   "reason": "Screen-sharing request"
+  },
+  {
+   "pattern": "refund.*link",
+   "flags": "i",
+   "reason": "Refund through a link"
+  },
+  {
+   "pattern": "electricity.*(disconnect|cut)",
+   "flags": "i",
+   "reason": "Electricity disconnection threat"
+  },
+  {
+   "pattern": "courier.*(parcel|customs|fee)",
+   "flags": "i",
+   "reason": "Courier/customs fee story"
+  },
+  {
+   "pattern": "police.*(arrest|warrant)|digital arrest",
+   "flags": "i",
+   "reason": "Fake police/arrest threat"
+  },
+  {
+   "pattern": "loan.*(approved|instant).*fee",
+   "flags": "i",
+   "reason": "Instant loan with upfront fee"
+  },
+  {
+   "pattern": "gift card",
+   "flags": "i",
+   "reason": "Payment by gift card"
+  },
+  {
+   "pattern": "whatsapp.*(code|verification)",
+   "flags": "i",
+   "reason": "WhatsApp verification code request"
+  },
+  {
+   "pattern": "dear customer",
+   "flags": "i",
+   "reason": "Generic “dear customer” greeting"
+  },
+  {
+   "pattern": "verify.*(account|identity).*link",
+   "flags": "i",
+   "reason": "Verification through a link"
+  },
+  {
+   "pattern": "last chance|offer expires",
+   "flags": "i",
+   "reason": "Last-chance pressure"
+  },
+  {
+   "pattern": "send money|transfer.*now",
+   "flags": "i",
+   "reason": "Direct demand to send money now"
+  }
+ ],
+ "govServices": [
+  {
+   "id": "aadhaar",
+   "name": "Aadhaar Card",
+   "desc": "Update address/mobile or download e-Aadhaar through UIDAI.",
+   "eligibility": "Indian residents enrolled for Aadhaar; updates need valid proof.",
+   "documents": [
+    "Identity proof",
+    "Address proof for address update",
+    "Registered mobile for online services"
+   ],
+   "steps": [
+    "Check accepted documents on uidai.gov.in",
+    "Use myAadhaar online services or visit an official Aadhaar Seva Kendra",
+    "Verify printed details before leaving",
+    "Keep the acknowledgement number",
+    "Download e-Aadhaar only from uidai.gov.in"
+   ],
+   "official": "https://uidai.gov.in",
+   "warnings": "Never share OTP or full Aadhaar copy with unknown people or websites. UIDAI helpline 1947.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "pan",
+   "name": "PAN Card",
+   "desc": "Apply for a new PAN or correct PAN details.",
+   "eligibility": "Indian citizens and eligible applicants who need a PAN for tax/financial work.",
+   "documents": [
+    "Identity proof",
+    "Address proof",
+    "Date of birth proof",
+    "Photo where required"
+   ],
+   "steps": [
+    "Use the official PAN portal linked from incometax.gov.in",
+    "Fill name/date of birth exactly as in ID proof",
+    "Upload clear documents and pay only the official fee",
+    "Save acknowledgement number and track status"
+   ],
+   "official": "https://www.incometax.gov.in",
+   "warnings": "Do not pay agents promising instant PAN on WhatsApp.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "voter-id",
+   "name": "Voter ID / Electoral Roll",
+   "desc": "Register as a voter and verify your name in the electoral roll.",
+   "eligibility": "Indian citizens aged 18+ on the qualifying date, ordinarily resident in the constituency.",
+   "documents": [
+    "Age proof",
+    "Address proof",
+    "Photo"
+   ],
+   "steps": [
+    "Apply on the Voters Service Portal or through your BLO",
+    "Fill details exactly as in documents",
+    "Track application reference",
+    "Verify your name in the electoral roll before election day"
+   ],
+   "official": "https://voters.eci.gov.in",
+   "warnings": "Registration is free. Helpline 1950.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "passport",
+   "name": "Passport",
+   "desc": "Apply for a fresh passport or reissue through Passport Seva.",
+   "eligibility": "Indian citizens; documents depend on age and case type.",
+   "documents": [
+    "Date of birth proof",
+    "Address proof",
+    "Photo ID",
+    "Old passport for reissue"
+   ],
+   "steps": [
+    "Register and apply on passportindia.gov.in",
+    "Book an appointment and note required documents",
+    "Carry originals plus copies",
+    "Complete police verification honestly",
+    "Track status with your file number"
+   ],
+   "official": "https://www.passportindia.gov.in",
+   "warnings": "No agent can issue a passport without verification. Helpline 1800-258-1800.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "driving-licence",
+   "name": "Driving Licence",
+   "desc": "Learner licence, driving licence and related transport services.",
+   "eligibility": "Age and vehicle-class rules apply; learner licence and test are required.",
+   "documents": [
+    "Age proof",
+    "Address proof",
+    "Photo",
+    "Learner licence for permanent licence"
+   ],
+   "steps": [
+    "Apply on the Parivahan Sewa portal",
+    "Book slot and pay official fee",
+    "Take the test at the RTO as instructed",
+    "Track application status on the portal"
+   ],
+   "official": "https://parivahan.gov.in",
+   "warnings": "Do not drive without a valid licence. Fees and tests are state/RTO specific.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "ration-card",
+   "name": "Ration Card",
+   "desc": "Food security / ration card services through your state.",
+   "eligibility": "Households meeting state food-security eligibility rules.",
+   "documents": [
+    "Identity proof for family members",
+    "Address proof",
+    "Income/family details as state requires"
+   ],
+   "steps": [
+    "Open your state food department portal via nfsa.gov.in links",
+    "Apply or update family details",
+    "Complete verification by the local authority",
+    "Check card/beneficiary status on the state portal"
+   ],
+   "official": "https://nfsa.gov.in",
+   "warnings": "Rules, portals and eligibility differ by state. Ration is never sold by this site.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "birth-certificate",
+   "name": "Birth Certificate",
+   "desc": "Register a birth and get the certificate from the local registrar.",
+   "eligibility": "Birth registered with the local municipal/panchayat registrar, normally soon after birth.",
+   "documents": [
+    "Hospital discharge/birth record where available",
+    "Parents ID and address proof"
+   ],
+   "steps": [
+    "Contact the local registrar or state civil registration portal",
+    "Submit birth details and documents",
+    "Pay only the official fee if any",
+    "Collect/download the certificate and check spelling"
+   ],
+   "official": "https://crsorgi.gov.in",
+   "warnings": "Correct spelling errors early through the registrar.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "caste-certificate",
+   "name": "Caste Certificate",
+   "desc": "State-issued certificate for eligible categories.",
+   "eligibility": "Applicants belonging to a category recognised by their state/central list for the purpose applied.",
+   "documents": [
+    "Identity and address proof",
+    "Family/caste supporting documents as state requires",
+    "Photo"
+   ],
+   "steps": [
+    "Apply on your state e-district/service portal",
+    "Upload documents and track application",
+    "Complete local verification if called",
+    "Download certificate and verify details"
+   ],
+   "official": "https://services.india.gov.in",
+   "warnings": "Eligibility lists differ by state and purpose. Fake certificates are punishable.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "income-certificate",
+   "name": "Income Certificate",
+   "desc": "State-issued proof of family income for schemes/admissions.",
+   "eligibility": "Residents applying through their state service portal.",
+   "documents": [
+    "Identity and address proof",
+    "Income proof/declaration as state requires",
+    "Photo"
+   ],
+   "steps": [
+    "Apply on your state e-district/service portal",
+    "Declare income honestly with supporting proof",
+    "Complete verification",
+    "Download and check validity period"
+   ],
+   "official": "https://services.india.gov.in",
+   "warnings": "Declaring false income can cancel benefits and cause legal action.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "domicile-certificate",
+   "name": "Domicile / Residence Certificate",
+   "desc": "Proof of residence in a state for admissions and schemes.",
+   "eligibility": "Residents meeting the state residence rules.",
+   "documents": [
+    "Identity proof",
+    "Address/residence proof for required period",
+    "Photo"
+   ],
+   "steps": [
+    "Apply on your state e-district/service portal",
+    "Upload residence proof",
+    "Complete local verification",
+    "Download certificate and verify details"
+   ],
+   "official": "https://services.india.gov.in",
+   "warnings": "Residence period rules differ by state.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "scholarship",
+   "name": "Scholarships",
+   "desc": "Central and state scholarship information and applications.",
+   "eligibility": "Students meeting scheme-specific income, category, course and merit rules.",
+   "documents": [
+    "Aadhaar/bank details as scheme requires (enter only on official portal)",
+    "Income/caste certificate where required",
+    "Marksheets",
+    "College/institute details"
+   ],
+   "steps": [
+    "Search schemes on scholarships.gov.in (National Scholarship Portal)",
+    "Read eligibility and last date carefully",
+    "Apply only on the official portal",
+    "Track status and correct defects before the deadline"
+   ],
+   "official": "https://scholarships.gov.in",
+   "warnings": "Never pay anyone to fill a scholarship form or share OTP/bank password.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "pension",
+   "name": "Pension Information",
+   "desc": "Old-age, widow and disability pension guidance through state/central schemes.",
+   "eligibility": "Eligibility depends on scheme, age, income and state rules.",
+   "documents": [
+    "Identity and age proof",
+    "Address proof",
+    "Bank account details (only on official portal/office)",
+    "Category/income proof where required"
+   ],
+   "steps": [
+    "Check schemes on your state social welfare portal via india.gov.in",
+    "Apply online or at the local office/CSC as instructed",
+    "Complete verification",
+    "Track payment/status through official channels"
+   ],
+   "official": "https://www.india.gov.in",
+   "warnings": "This site does not pay pension and cannot approve applications.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "govt-jobs",
+   "name": "Government Employment Resources",
+   "desc": "Find official recruitment notices and apply safely.",
+   "eligibility": "As per each recruitment notification (age, education, category rules).",
+   "documents": [
+    "Photo ID",
+    "Education certificates",
+    "Photo and signature scans as notification requires"
+   ],
+   "steps": [
+    "Use official portals such as SSC, UPSC, state PSC and employment news",
+    "Read the full notification and last date",
+    "Apply only on the official recruitment website",
+    "Save application number and admit card safely"
+   ],
+   "official": "https://www.india.gov.in",
+   "warnings": "Government jobs never require payment to a personal account for selection.",
+   "lastVerified": "2026-12-19"
+  },
+  {
+   "id": "welfare-schemes",
+   "name": "Welfare Scheme Information",
+   "desc": "Find central/state welfare schemes you may be eligible for.",
+   "eligibility": "Scheme-specific; check eligibility on the official scheme page.",
+   "documents": [
+    "Identity/address proof as scheme requires",
+    "Income/category proof where required"
+   ],
+   "steps": [
+    "Search myScheme for schemes matching your profile",
+    "Read eligibility, benefits and documents",
+    "Apply through the official scheme link or local office",
+    "Track status on the official portal"
+   ],
+   "official": "https://www.myscheme.gov.in",
+   "warnings": "Benefit amounts and eligibility change; verify on the official page. Do not pay middlemen.",
+   "lastVerified": "2026-12-19"
+  }
+ ],
+ "education": [
+  {
+   "id": "cs-basics",
+   "title": "Computer Science Basics",
+   "level": "Beginner",
+   "desc": "How computers, data and programs work.",
+   "topics": [
+    "Hardware vs software",
+    "Binary and data",
+    "Internet basics",
+    "Problem solving"
+   ],
+   "project": "Make a flowchart for a daily task and convert it to steps."
+  },
+  {
+   "id": "c",
+   "title": "C Programming",
+   "level": "Beginner",
+   "desc": "Variables, loops, functions, arrays and pointers.",
+   "topics": [
+    "Data types",
+    "Loops",
+    "Functions",
+    "Arrays and strings",
+    "Pointers basics"
+   ],
+   "project": "Student marks calculator in C."
+  },
+  {
+   "id": "cpp",
+   "title": "C++ Programming",
+   "level": "Beginner",
+   "desc": "C++ with classes and objects.",
+   "topics": [
+    "Classes and objects",
+    "Constructors",
+    "Inheritance",
+    "STL vectors"
+   ],
+   "project": "Library book record system."
+  },
+  {
+   "id": "python",
+   "title": "Python Programming",
+   "level": "Beginner",
+   "desc": "Python basics to small projects.",
+   "topics": [
+    "Variables and loops",
+    "Lists and dictionaries",
+    "Functions",
+    "Files",
+    "OOP basics"
+   ],
+   "project": "Expense tracker in Python."
+  },
+  {
+   "id": "java",
+   "title": "Java Programming",
+   "level": "Intermediate",
+   "desc": "Java OOP and collections.",
+   "topics": [
+    "Classes",
+    "Inheritance",
+    "Interfaces",
+    "Collections",
+    "Exceptions"
+   ],
+   "project": "Bank account simulation."
+  },
+  {
+   "id": "html-css",
+   "title": "HTML and CSS",
+   "level": "Beginner",
+   "desc": "Build and style web pages.",
+   "topics": [
+    "Semantic HTML",
+    "Forms",
+    "Flexbox",
+    "Grid",
+    "Responsive design"
+   ],
+   "project": "Personal portfolio page."
+  },
+  {
+   "id": "javascript",
+   "title": "JavaScript",
+   "level": "Beginner",
+   "desc": "Make web pages interactive.",
+   "topics": [
+    "Variables",
+    "DOM",
+    "Events",
+    "Fetch API",
+    "Arrays and objects"
+   ],
+   "project": "To-do list web app."
+  },
+  {
+   "id": "dbms",
+   "title": "Database Management Systems",
+   "level": "Intermediate",
+   "desc": "Tables, keys, SQL and normalisation.",
+   "topics": [
+    "ER model",
+    "Keys",
+    "SQL queries",
+    "Joins",
+    "Normalisation"
+   ],
+   "project": "Design a library database with 4 tables."
+  },
+  {
+   "id": "os",
+   "title": "Operating Systems",
+   "level": "Intermediate",
+   "desc": "Processes, memory and scheduling.",
+   "topics": [
+    "Process vs thread",
+    "Scheduling",
+    "Deadlock",
+    "Memory management",
+    "File systems"
+   ],
+   "project": "Compare scheduling algorithms in a table."
+  },
+  {
+   "id": "networks",
+   "title": "Computer Networks",
+   "level": "Intermediate",
+   "desc": "How the internet moves data.",
+   "topics": [
+    "OSI/TCP-IP",
+    "IP addressing",
+    "DNS",
+    "HTTP",
+    "Network security basics"
+   ],
+   "project": "Draw what happens when you open a website."
+  },
+  {
+   "id": "se",
+   "title": "Software Engineering",
+   "level": "Intermediate",
+   "desc": "Build software in a planned way.",
+   "topics": [
+    "SDLC models",
+    "Requirements",
+    "Testing",
+    "Version control with Git",
+    "Documentation"
+   ],
+   "project": "Write requirements and test cases for a login page."
+  },
+  {
+   "id": "ml",
+   "title": "Machine Learning Basics",
+   "level": "Intermediate",
+   "desc": "Data, models and evaluation in simple words.",
+   "topics": [
+    "Supervised vs unsupervised",
+    "Training and testing data",
+    "Accuracy",
+    "Overfitting"
+   ],
+   "project": "Predict marks from study hours with a simple model."
+  },
+  {
+   "id": "ai",
+   "title": "Artificial Intelligence Basics",
+   "level": "Beginner",
+   "desc": "What AI can and cannot do.",
+   "topics": [
+    "AI vs ML vs deep learning",
+    "Chatbots",
+    "Bias and errors",
+    "Safe use of AI"
+   ],
+   "project": "List 5 good and 5 risky uses of AI in study."
+  },
+  {
+   "id": "digital-electronics",
+   "title": "Digital Electronics",
+   "level": "Intermediate",
+   "desc": "Logic gates and number systems.",
+   "topics": [
+    "Binary",
+    "Logic gates",
+    "Boolean algebra",
+    "Flip-flops",
+    "Counters"
+   ],
+   "project": "Truth table for a 2-input AND/OR circuit."
+  },
+  {
+   "id": "interview",
+   "title": "Interview Preparation",
+   "level": "All levels",
+   "desc": "Answer clearly and show your projects.",
+   "topics": [
+    "Tell me about yourself",
+    "Project explanation",
+    "Aptitude practice",
+    "HR questions"
+   ],
+   "project": "Record a 90-second self introduction."
+  },
+  {
+   "id": "resume-linkedin",
+   "title": "Resume and LinkedIn",
+   "level": "All levels",
+   "desc": "Honest, clear profile that recruiters can verify.",
+   "topics": [
+    "One-page resume",
+    "Project bullets",
+    "LinkedIn headline",
+    "Portfolio links"
+   ],
+   "project": "Rewrite one project bullet with a result."
+  },
+  {
+   "id": "career",
+   "title": "Career Guidance",
+   "level": "All levels",
+   "desc": "Choose skills by interest, demand and practice.",
+   "topics": [
+    "Skill roadmaps",
+    "Internships",
+    "Freelancing basics",
+    "Government job preparation"
+   ],
+   "project": "Make a 90-day learning plan."
+  },
+  {
+   "id": "scholarship-study",
+   "title": "Scholarship Guidance",
+   "level": "All levels",
+   "desc": "Find and apply for scholarships safely.",
+   "topics": [
+    "National Scholarship Portal",
+    "Documents",
+    "Deadlines"
+   ],
+   "project": "Make a document checklist for one scheme."
+  }
+ ],
+ "health": [
+  {
+   "id": "first-aid",
+   "title": "First-Aid Education",
+   "desc": "General information only: keep the person safe, call 112 for serious injury, bleeding, chest pain, breathing trouble or unconsciousness, and follow dispatcher instructions. Do not move a seriously injured person unless there is immediate danger."
+  },
+  {
+   "id": "mental-wellbeing",
+   "title": "Mental Well-Being",
+   "desc": "Sleep, routine, movement, talking to trusted people and limiting doom-scrolling help many people. For crisis or persistent distress call Tele-MANAS 14416 or seek professional help immediately."
+  },
+  {
+   "id": "medicine-safety",
+   "title": "Medicine Safety",
+   "desc": "Take medicines only as prescribed, check expiry dates, store away from children, and never share prescription medicines. This site does not diagnose or prescribe."
+  },
+  {
+   "id": "hospital-checklist",
+   "title": "Hospital / Appointment Checklist",
+   "desc": "Carry ID, previous reports, medicine list, allergy information, insurance/health-card details if any, and a written list of symptoms and questions."
+  },
+  {
+   "id": "preventive-health",
+   "title": "Preventive Health Awareness",
+   "desc": "Balanced food, daily movement, sleep, clean water, hand hygiene, vaccinations as advised by health authorities, and regular check-ups as advised by your doctor."
+  },
+  {
+   "id": "emergency-directory",
+   "title": "Emergency Directory",
+   "desc": "Emergency 112, Ambulance 108, Cyber fraud 1930, Women 1091, Child 1098, Tele-MANAS 14416. In an emergency call first, read later."
+  }
+ ],
+ "daily": [
+  {
+   "id": "bills",
+   "title": "Electricity and Water Bill Guidance",
+   "desc": "Compare meter reading with the bill, check estimated reading/arrears, pay only on the official company/app channel, save the receipt, and raise a complaint with the distribution company for wrong bills."
+  },
+  {
+   "id": "recharge-wifi",
+   "title": "Mobile Recharge and Wi-Fi Troubleshooting",
+   "desc": "Restart router/phone, check plan validity and data balance in the official app, move closer to the router, forget and reconnect Wi-Fi, and contact the provider if the line is down."
+  },
+  {
+   "id": "consumer-complaint",
+   "title": "Consumer Complaint Guidance",
+   "desc": "Keep bill/order proof, complain to the seller first with a ticket number, then use National Consumer Helpline 1915 or consumerhelpline.gov.in if unresolved."
+  },
+  {
+   "id": "railway-travel",
+   "title": "Railway and Travel Resources",
+   "desc": "Book and check PNR only on IRCTC/official channels, railway enquiry 139. Never buy tickets from unknown WhatsApp numbers."
+  },
+  {
+   "id": "online-forms",
+   "title": "Online Form-Filling Guidance",
+   "desc": "Read eligibility and last date, keep documents scanned clearly, fill name/date of birth exactly as in ID, review before submit, and save the application number and PDF."
+  },
+  {
+   "id": "legal-rights",
+   "title": "Basic Legal Rights Awareness",
+   "desc": "You can ask for a copy of FIR/complaint number, free legal aid through District Legal Services Authority (NALSA 15100), and consumer complaint channels. This is general awareness, not legal advice."
+  }
+ ],
+ "phrases": [
+  {
+   "en": "Thank you",
+   "hi": "Dhanyavaad (धन्यवाद)"
+  },
+  {
+   "en": "Please help me",
+   "hi": "Kripya meri madad kijiye (कृपया मेरी मदद कीजिए)"
+  },
+  {
+   "en": "I do not understand",
+   "hi": "Mujhe samajh nahi aaya (मुझे समझ नहीं आया)"
+  },
+  {
+   "en": "Where is the hospital?",
+   "hi": "Aspatal kahan hai? (अस्पताल कहाँ है?)"
+  },
+  {
+   "en": "Call an ambulance",
+   "hi": "Ambulance bulaiye (एम्बुलेंस बुलाइए)"
+  },
+  {
+   "en": "How much does this cost?",
+   "hi": "Iska daam kitna hai? (इसका दाम कितना है?)"
+  },
+  {
+   "en": "I need water",
+   "hi": "Mujhe paani chahiye (मुझे पानी चाहिए)"
+  },
+  {
+   "en": "Please speak slowly",
+   "hi": "Kripya dheere boliye (कृपया धीरे बोलिए)"
+  },
+  {
+   "en": "My name is",
+   "hi": "Mera naam hai (मेरा नाम है)"
+  },
+  {
+   "en": "I want to report fraud",
+   "hi": "Main fraud ki report karna chahta/chahti hoon (मैं फ्रॉड की रिपोर्ट करना चाहता/चाहती हूँ)"
+  }
+ ],
+ "quizQuestions": [
+  {
+   "category": "cybersecurity",
+   "difficulty": "easy",
+   "question": "A caller asks for your OTP to stop fraud. What should you do?",
+   "options": [
+    "Share OTP quickly",
+    "Hang up and call bank on official number",
+    "Share half OTP",
+    "Send OTP by SMS"
+   ],
+   "answer": 1,
+   "explanation": "No bank or official ever needs your OTP."
+  },
+  {
+   "category": "cybersecurity",
+   "difficulty": "easy",
+   "question": "Which password is strongest?",
+   "options": [
+    "yourname123",
+    "12345678",
+    "A long unique passphrase with symbols",
+    "Your phone number"
+   ],
+   "answer": 2,
+   "explanation": "Long, unique passphrases are hardest to guess."
+  },
+  {
+   "category": "cybersecurity",
+   "difficulty": "medium",
+   "question": "A link says your account will be blocked in 1 hour. Best action?",
+   "options": [
+    "Click and verify",
+    "Open official app yourself",
+    "Call number in SMS",
+    "Forward to friends"
+   ],
+   "answer": 1,
+   "explanation": "Urgency plus a link is a common phishing pattern."
+  },
+  {
+   "category": "cybersecurity",
+   "difficulty": "medium",
+   "question": "Two-step verification mainly protects you if:",
+   "options": [
+    "Phone battery dies",
+    "Password is stolen",
+    "Internet is slow",
+    "App updates"
+   ],
+   "answer": 1,
+   "explanation": "A second step blocks login with only a stolen password."
+  },
+  {
+   "category": "cybersecurity",
+   "difficulty": "hard",
+   "question": "Screen-sharing app request from a “bank officer” means:",
+   "options": [
+    "Normal bank process",
+    "High fraud risk, refuse",
+    "Share only balance screen",
+    "Install and watch"
+   ],
+   "answer": 1,
+   "explanation": "Banks do not ask customers to install screen-sharing apps."
+  },
+  {
+   "category": "financial",
+   "difficulty": "easy",
+   "question": "EMI depends on:",
+   "options": [
+    "Only loan amount",
+    "Amount, rate and months",
+    "Only bank name",
+    "Your age only"
+   ],
+   "answer": 1,
+   "explanation": "EMI is calculated from principal, interest rate and tenure."
+  },
+  {
+   "category": "financial",
+   "difficulty": "easy",
+   "question": "50-30-20 budget means:",
+   "options": [
+    "50% wants",
+    "50% needs, 30% wants, 20% savings",
+    "20% needs",
+    "No savings"
+   ],
+   "answer": 1,
+   "explanation": "It is a starting guide, adjust to real expenses."
+  },
+  {
+   "category": "financial",
+   "difficulty": "medium",
+   "question": "Compound interest grows faster because:",
+   "options": [
+    "Interest earns interest",
+    "Fees are zero",
+    "Rate doubles daily",
+    "Tax is refunded"
+   ],
+   "answer": 0,
+   "explanation": "Compounding adds interest on previous interest."
+  },
+  {
+   "category": "financial",
+   "difficulty": "medium",
+   "question": "A “guaranteed double money in 30 days” offer is:",
+   "options": [
+    "Safe investment",
+    "Likely scam",
+    "Government scheme",
+    "Bank FD"
+   ],
+   "answer": 1,
+   "explanation": "Guaranteed very high returns are a fraud red flag."
+  },
+  {
+   "category": "financial",
+   "difficulty": "hard",
+   "question": "If monthly payment is less than monthly interest on a debt:",
+   "options": [
+    "Debt ends faster",
+    "Debt never ends",
+    "Interest becomes zero",
+    "Bank cancels loan"
+   ],
+   "answer": 1,
+   "explanation": "Balance grows when payment does not cover interest."
+  },
+  {
+   "category": "computer",
+   "difficulty": "easy",
+   "question": "CPU stands for:",
+   "options": [
+    "Central Processing Unit",
+    "Computer Personal Unit",
+    "Central Program Utility",
+    "Control Processing User"
+   ],
+   "answer": 0,
+   "explanation": "CPU is the Central Processing Unit."
+  },
+  {
+   "category": "computer",
+   "difficulty": "easy",
+   "question": "Which is an input device?",
+   "options": [
+    "Monitor",
+    "Printer",
+    "Keyboard",
+    "Speaker"
+   ],
+   "answer": 2,
+   "explanation": "Keyboard sends input to the computer."
+  },
+  {
+   "category": "computer",
+   "difficulty": "medium",
+   "question": "In Python, a list is written with:",
+   "options": [
+    "()",
+    "[]",
+    "{} only",
+    "<>"
+   ],
+   "answer": 1,
+   "explanation": "Python lists use square brackets."
+  },
+  {
+   "category": "computer",
+   "difficulty": "medium",
+   "question": "SQL is mainly used to:",
+   "options": [
+    "Style pages",
+    "Query databases",
+    "Edit photos",
+    "Send email"
+   ],
+   "answer": 1,
+   "explanation": "SQL queries and manages relational databases."
+  },
+  {
+   "category": "computer",
+   "difficulty": "hard",
+   "question": "A primary key in a table:",
+   "options": [
+    "Can repeat in every row",
+    "Uniquely identifies each row",
+    "Is always a name",
+    "Deletes duplicates"
+   ],
+   "answer": 1,
+   "explanation": "Primary keys are unique and not null."
+  },
+  {
+   "category": "gk",
+   "difficulty": "easy",
+   "question": "Capital of India is:",
+   "options": [
+    "Mumbai",
+    "New Delhi",
+    "Kolkata",
+    "Chennai"
+   ],
+   "answer": 1,
+   "explanation": "New Delhi is the capital."
+  },
+  {
+   "category": "gk",
+   "difficulty": "easy",
+   "question": "National emergency number in India is:",
+   "options": [
+    "100 only",
+    "112",
+    "999",
+    "123"
+   ],
+   "answer": 1,
+   "explanation": "112 is the national emergency number."
+  },
+  {
+   "category": "gk",
+   "difficulty": "medium",
+   "question": "Cyber fraud helpline in India is:",
+   "options": [
+    "1930",
+    "1098",
+    "139",
+    "1915"
+   ],
+   "answer": 0,
+   "explanation": "Call 1930 quickly for online money fraud."
+  },
+  {
+   "category": "gk",
+   "difficulty": "medium",
+   "question": "Tele-MANAS mental health helpline is:",
+   "options": [
+    "108",
+    "14416",
+    "1091",
+    "15100"
+   ],
+   "answer": 1,
+   "explanation": "Tele-MANAS is 14416."
+  },
+  {
+   "category": "gk",
+   "difficulty": "hard",
+   "question": "Free legal aid helpline (NALSA) is:",
+   "options": [
+    "15100",
+    "1930",
+    "1950",
+    "1947"
+   ],
+   "answer": 0,
+   "explanation": "NALSA helpline is 15100."
+  },
+  {
+   "category": "digital",
+   "difficulty": "easy",
+   "question": "Before installing an app, check:",
+   "options": [
+    "Only icon colour",
+    "Developer, reviews and permissions",
+    "File size only",
+    "Number of ads"
+   ],
+   "answer": 1,
+   "explanation": "Unknown developers and excess permissions are risky."
+  },
+  {
+   "category": "digital",
+   "difficulty": "easy",
+   "question": "Public Wi-Fi is safest for:",
+   "options": [
+    "Banking",
+    "Reading public news",
+    "Entering passwords",
+    "UPI payment"
+   ],
+   "answer": 1,
+   "explanation": "Avoid sensitive logins on public Wi-Fi."
+  },
+  {
+   "category": "digital",
+   "difficulty": "medium",
+   "question": "A verified official website usually has:",
+   "options": [
+    "Random spelling domain",
+    "Correct official domain",
+    "Only WhatsApp link",
+    "No contact page"
+   ],
+   "answer": 1,
+   "explanation": "Check the exact domain spelling."
+  },
+  {
+   "category": "digital",
+   "difficulty": "medium",
+   "question": "Backups protect you from:",
+   "options": [
+    "Phone loss or ransomware",
+    "Slow charging",
+    "Low brightness",
+    "App ads"
+   ],
+   "answer": 0,
+   "explanation": "A separate backup copy helps recovery."
+  },
+  {
+   "category": "digital",
+   "difficulty": "hard",
+   "question": "Phishing mainly tries to:",
+   "options": [
+    "Speed up internet",
+    "Steal credentials or money",
+    "Update software",
+    "Clean storage"
+   ],
+   "answer": 1,
+   "explanation": "Phishing tricks people into revealing secrets or paying."
+  },
+  {
+   "category": "government",
+   "difficulty": "easy",
+   "question": "Aadhaar services official website is:",
+   "options": [
+    "uidai.gov.in",
+    "aadhaar-free.example",
+    "pan-card.example",
+    "voter.example"
+   ],
+   "answer": 0,
+   "explanation": "UIDAI is uidai.gov.in."
+  },
+  {
+   "category": "government",
+   "difficulty": "easy",
+   "question": "Voter registration helpline is:",
+   "options": [
+    "1950",
+    "1930",
+    "108",
+    "139"
+   ],
+   "answer": 0,
+   "explanation": "Election helpline is 1950."
+  },
+  {
+   "category": "government",
+   "difficulty": "medium",
+   "question": "Passport applications are made on:",
+   "options": [
+    "passportindia.gov.in",
+    "Any travel agent site",
+    "WhatsApp",
+    "Social media"
+   ],
+   "answer": 0,
+   "explanation": "Use Passport Seva official portal."
+  },
+  {
+   "category": "government",
+   "difficulty": "medium",
+   "question": "Scholarships portal is:",
+   "options": [
+    "scholarships.gov.in",
+    "free-scholarship.example",
+    "job-fee.example",
+    "loan.example"
+   ],
+   "answer": 0,
+   "explanation": "National Scholarship Portal is scholarships.gov.in."
+  },
+  {
+   "category": "government",
+   "difficulty": "hard",
+   "question": "Udyam registration for small business is:",
+   "options": [
+    "Paid on any site",
+    "Free on udyamregistration.gov.in",
+    "Only offline with agent",
+    "Not available"
+   ],
+   "answer": 1,
+   "explanation": "Udyam registration is free on the official portal."
+  },
+  {
+   "category": "payment-safety",
+   "difficulty": "easy",
+   "question": "To confirm shop UPI payment, check:",
+   "options": [
+    "Customer screenshot",
+    "Your own bank/UPI app",
+    "Customer word only",
+    "Photo of QR"
+   ],
+   "answer": 1,
+   "explanation": "Screenshots can be fake; check your own app."
+  },
+  {
+   "category": "payment-safety",
+   "difficulty": "easy",
+   "question": "Entering UPI PIN is needed to:",
+   "options": [
+    "Receive money",
+    "Send/pay money",
+    "Check a refund link",
+    "Verify KYC by call"
+   ],
+   "answer": 1,
+   "explanation": "PIN authorises payment; receiving money does not need PIN."
+  },
+  {
+   "category": "payment-safety",
+   "difficulty": "medium",
+   "question": "A QR code sent to “receive refund” will:",
+   "options": [
+    "Credit money safely",
+    "Likely debit money if you enter PIN",
+    "Increase balance",
+    "Verify account"
+   ],
+   "answer": 1,
+   "explanation": "Scanning and entering PIN pays, it does not receive."
+  },
+  {
+   "category": "payment-safety",
+   "difficulty": "medium",
+   "question": "After UPI fraud, first steps include:",
+   "options": [
+    "Wait a week",
+    "Call bank and 1930 quickly",
+    "Pay recovery agent",
+    "Delete evidence"
+   ],
+   "answer": 1,
+   "explanation": "Fast reporting improves chance of stopping money."
+  },
+  {
+   "category": "payment-safety",
+   "difficulty": "hard",
+   "question": "Chargeback for a card transaction is requested through:",
+   "options": [
+    "The scammer",
+    "Your bank",
+    "Social media",
+    "A stranger"
+   ],
+   "answer": 1,
+   "explanation": "Your issuing bank handles card disputes."
+  }
+ ],
+ "extraTemplates": [
+  {
+   "id": "college-application",
+   "name": "College Application",
+   "desc": "Application to principal for permission/certificate."
+  },
+  {
+   "id": "complaint-letter",
+   "name": "Complaint Letter",
+   "desc": "General complaint to an authority/company."
+  },
+  {
+   "id": "govt-checklist",
+   "name": "Government Application Checklist",
+   "desc": "Document checklist before applying."
+  },
+  {
+   "id": "financial-worksheet",
+   "name": "Financial Planning Worksheet",
+   "desc": "Income, expenses, savings and goals."
+  },
+  {
+   "id": "study-notes",
+   "name": "Study Notes Template",
+   "desc": "Topic notes with revision questions."
+  },
+  {
+   "id": "email-draft",
+   "name": "Professional Email Draft",
+   "desc": "Polite email for request/follow-up."
+  }
+ ],
+ "extraTemplateBodies": {
+  "college-application": "Date: [DD/MM/YYYY]\nTo,\nThe Principal\n[College Name]\n\nSubject: [Request subject]\n\nRespected Sir/Madam,\nI, [Your Name], student of [class/course, roll number], request [your request]. [One or two lines of reason.]\nKindly grant me permission / issue the certificate.\n\nThank you.\n[Your Name] | [Phone]\n",
+  "complaint-letter": "Date: [DD/MM/YYYY]\nTo,\n[Authority/Company Name]\n\nSubject: Complaint regarding [issue]\n\nSir/Madam,\nOn [date], [what happened, in order]. My reference/order number is [number]. I request [resolution] within [reasonable time].\nEvidence attached: [list]\n\nName: [Your Name]\nAddress: [Address]\nPhone: [Phone]\n",
+  "govt-checklist": "GOVERNMENT APPLICATION CHECKLIST\nService: ____________  Official website: ____________\n[ ] Eligibility checked\n[ ] Identity proof\n[ ] Address proof\n[ ] Photo\n[ ] Supporting certificates\n[ ] Fee paid only on official portal, receipt saved\n[ ] Application/reference number saved: ____________\n[ ] Last date noted: ____________\nNever share OTP or bank password with anyone.\n",
+  "financial-worksheet": "FINANCIAL PLANNING WORKSHEET\nMonthly income: ______\nNeeds: rent ____ food ____ travel ____ bills ____ fees ____\nWants: eating out ____ shopping ____ subscriptions ____\nSavings/debt payment: ______\nGoal: ____________  Target amount: ______  Months: ______\nMonthly saving needed: ______\nReview date: ____________\nEstimates only, not financial advice.\n",
+  "study-notes": "STUDY NOTES\nSubject: ____________  Topic: ____________  Date: ______\nKey points:\n1. \n2. \n3. \nExample: ____________\nCommon mistake: ____________\nRevision questions:\n1. \n2. \nNext revision date: ____________\n",
+  "email-draft": "Subject: [Clear subject]\n\nRespected Sir/Madam,\n\nI am writing regarding [topic]. [One line of background.] I request [specific request] by [date if relevant].\n\nThank you for your time.\n\nRegards,\n[Your Name]\n[Phone]\n"
+ },
+ "CHECKED": "2026-12-19"
+}
