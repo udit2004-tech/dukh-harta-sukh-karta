@@ -60,7 +60,7 @@ app.config.update(
 if IS_PROD and app.config["SECRET_KEY"] == "dev-only-change-me":
     app.logger.warning("WARNING: SECRET_KEY is not set to a strong value in production.")
 
-DB_PATH = os.environ.get("DATABASE_PATH") or os.path.join(BASE, "data", "app.db")
+DB_PATH = os.environ.get("DATABASE_PATH") or ("/tmp/dukh-harta.db" if os.environ.get("VERCEL") else os.path.join(BASE, "data", "app.db"))
 
 
 def now():
