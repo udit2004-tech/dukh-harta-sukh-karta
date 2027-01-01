@@ -9,6 +9,7 @@ guide-based fallback when no key is configured. Never expose secrets.
 import hashlib
 import json
 import os
+import random
 import re
 import secrets
 import sqlite3
@@ -24,14 +25,37 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from calculators import CALCULATORS
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-IS_PROD = os.environ.get("FLASK_ENV") == "production" or os.environ.get("APP_ENV") == "production"
+def _is_production():
+    return (os.environ.get("FLASK_ENV") == "production"
+            or os.environ.get("APP_ENV") == "production"
+            or bool(os.environ.get("VERCEL")))
+
+
+def _demo_seed_enabled():
+    """Demo accounts: explicit local opt-in only, never in production."""
+    return os.environ.get("DEMO_SEED") == "1" and not _is_production()
+
+
+IS_PROD = _is_production()
+_KNOWN_DEV_SECRETS = {"dev-only-change-me", "change-me", "secret", "replace-with-a-long-random-secret"}
+
+
+def _validated_secret_key():
+    value = os.environ.get("SECRET_KEY") or os.environ.get("SESSION_SECRET") or ""
+    if IS_PROD:
+        if not value or value in _KNOWN_DEV_SECRETS or len(value) < 32:
+            raise RuntimeError(
+                "SECRET_KEY must be set to a strong random value (32+ characters) "
+                "in production. Refusing to start with a missing or known development secret.")
+        return value
+    return value or "dev-only-change-me"  # local development only; rejected in production above
 
 SITE = {
     "name": os.environ.get("SITE_NAME", "Dukh Harta, Sukh Karta"),
     "tagline": os.environ.get("SITE_TAGLINE", "Removes Sorrow • Brings Happiness"),
     "shortName": os.environ.get("SITE_SHORT_NAME", "Dukh Harta"),
     "logoLetter": os.environ.get("SITE_LOGO_LETTER", "S"),
-    "description": "Free public help and problem-solving platform in Hindi and English.",
+    "description": "Free public help and problem-solving platform. Hindi interface, English guides.",
 }
 
 with open(os.path.join(BASE, "content.json"), encoding="utf-8") as fh:
@@ -50,15 +74,13 @@ ALL_SEED_TEMPLATES = SEED_TEMPLATES + CONTENT["extraTemplates"]
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 app.config.update(
-    SECRET_KEY=os.environ.get("SECRET_KEY") or os.environ.get("SESSION_SECRET") or "dev-only-change-me",
+    SECRET_KEY=_validated_secret_key(),
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=IS_PROD,
     MAX_CONTENT_LENGTH=100 * 1024,
     JSON_SORT_KEYS=False,
 )
-if IS_PROD and app.config["SECRET_KEY"] == "dev-only-change-me":
-    app.logger.warning("WARNING: SECRET_KEY is not set to a strong value in production.")
 
 DB_PATH = os.environ.get("DATABASE_PATH") or ("/tmp/dukh-harta.db" if os.environ.get("VERCEL") else os.path.join(BASE, "data", "app.db"))
 
@@ -155,10 +177,18 @@ SCHEMA = [
        step_index INTEGER NOT NULL, text TEXT NOT NULL,
        done INTEGER NOT NULL DEFAULT 0, done_at TEXT, UNIQUE(plan_id, step_index))""",
     "CREATE INDEX IF NOT EXISTS idx_action_plans_user ON action_plans(user_id, status)",
+    "CREATE INDEX IF NOT EXISTS idx_search_history_user ON search_history(user_id)",
+    "CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id)",
+    "CREATE INDEX IF NOT EXISTS idx_guide_views_guide ON guide_views(guide_id)",
+    "CREATE INDEX IF NOT EXISTS idx_ai_messages_conversation ON ai_messages(conversation_id)",
 ]
 USER_EXTRA_COLS = [("avatar_color", "TEXT"), ("bio", "TEXT"), ("language", "TEXT"),
                    ("privacy_public_name", "INTEGER NOT NULL DEFAULT 1"),
                    ("session_version", "INTEGER NOT NULL DEFAULT 0")]
+# Extra columns added after the initial schema (Phase 4): ai_messages.mode
+# records whether an assistant answer came from the live AI model ("ai")
+# or the guide-based fallback ("guide-based"), so the UI can badge it.
+AI_MSG_EXTRA_COLS = [("mode", "TEXT")]
 
 
 def init_db():
@@ -169,6 +199,10 @@ def init_db():
     for col, typ in USER_EXTRA_COLS:
         if col not in existing:
             conn.execute(f"ALTER TABLE users ADD COLUMN {col} {typ}")
+    ai_msg_cols = [r[1] for r in conn.execute("PRAGMA table_info(ai_messages)").fetchall()]
+    for col, typ in AI_MSG_EXTRA_COLS:
+        if col not in ai_msg_cols:
+            conn.execute(f"ALTER TABLE ai_messages ADD COLUMN {col} {typ}")
     conn.commit()
     seed()
 
@@ -180,14 +214,29 @@ def create_user(name, email, phone, password, role="user"):
 
 
 def seed():
-    admin_email = (os.environ.get("ADMIN_EMAIL") or "admin@dukhharta.local").lower()
-    admin_password = os.environ.get("ADMIN_PASSWORD") or "Admin@123"
-    if not os.environ.get("ADMIN_PASSWORD"):
-        app.logger.warning("WARNING: using demo admin password. Set ADMIN_EMAIL and ADMIN_PASSWORD before public launch.")
-    if not one("SELECT id FROM users WHERE email=?", (admin_email,)):
-        create_user("Administrator", admin_email, None, admin_password, "admin")
-    if not one("SELECT id FROM users WHERE email=?", ("user@demo.local",)):
-        create_user("Demo User", "user@demo.local", None, "User@123", "user")
+    # Real administrator: created only when the operator supplies BOTH
+    # ADMIN_EMAIL and ADMIN_PASSWORD in the environment. No defaults.
+    admin_email = (os.environ.get("ADMIN_EMAIL") or "").strip().lower()
+    admin_password = os.environ.get("ADMIN_PASSWORD") or ""
+    if admin_email and admin_password:
+        if not one("SELECT id FROM users WHERE email=?", (admin_email,)):
+            create_user("Administrator", admin_email, None, admin_password, "admin")
+    elif admin_email or admin_password:
+        app.logger.warning("ADMIN_EMAIL and ADMIN_PASSWORD must both be set to seed the administrator; skipping.")
+    # Demo accounts: local development only, explicit opt-in, operator-chosen
+    # passwords from the environment. Never seeded in production, even if
+    # DEMO_SEED is set there by mistake.
+    if _demo_seed_enabled():
+        demo_admin_email = (os.environ.get("DEMO_ADMIN_EMAIL") or "").strip().lower()
+        demo_admin_password = os.environ.get("DEMO_ADMIN_PASSWORD") or ""
+        if demo_admin_email and demo_admin_password:
+            if not one("SELECT id FROM users WHERE email=?", (demo_admin_email,)):
+                create_user("Demo Administrator", demo_admin_email, None, demo_admin_password, "admin")
+        demo_user_email = (os.environ.get("DEMO_USER_EMAIL") or "").strip().lower()
+        demo_user_password = os.environ.get("DEMO_USER_PASSWORD") or ""
+        if demo_user_email and demo_user_password:
+            if not one("SELECT id FROM users WHERE email=?", (demo_user_email,)):
+                create_user("Demo User", demo_user_email, None, demo_user_password, "user")
     if one("SELECT COUNT(*) AS c FROM quiz_questions")["c"] == 0:
         for q in QUIZ_SEED:
             insert("quiz_questions", {"category": q["category"], "difficulty": q["difficulty"],
@@ -237,6 +286,11 @@ def err(msg, code=400):
 
 _hits = {}
 
+# Constant hash used for a dummy password check on unknown login emails,
+# so a nonexistent account takes about as long to reject as a real one
+# (B-10: login user-enumeration via timing). Never a real credential.
+_DUMMY_HASH = generate_password_hash("no-such-password-ever-matches-7f3a9")
+
 
 def rate_limit(key, max_hits, window_s):
     t = time.time()
@@ -251,7 +305,7 @@ def current_user():
     if not uid:
         return None
     u = one("SELECT * FROM users WHERE id=?", (uid,))
-    if not u or u["status"] == "blocked":
+    if not u or u["status"] != "active":
         return None
     if int(u.get("session_version") or 0) != int(session.get("sv") or 0):
         return None  # session invalidated (blocked/removed/reset)
@@ -324,15 +378,46 @@ def notify(uid, title, body_text, kind="update"):
         pass
 
 
+def notify_fanout(title, body_text, kind="announcement", cap=1000):
+    """Notify active users, honouring notification_prefs (B-04).
+
+    kind "announcement"/"update" -> users with announcements on;
+    kind "guide"/"cyber-alert"/"govt-update" -> users with alerts on.
+    No prefs row means defaults on. Other kinds are unconditional.
+    """
+    pref_col = None
+    if kind in ("announcement", "update"):
+        pref_col = "announcements"
+    elif kind in ("guide", "cyber-alert", "govt-update"):
+        pref_col = "alerts"
+    rows = all_rows("SELECT u.id, COALESCE(p.announcements, 1) AS ann, "
+                    "COALESCE(p.alerts, 1) AS al FROM users u "
+                    "LEFT JOIN notification_prefs p ON p.user_id = u.id "
+                    "WHERE u.status = 'active' ORDER BY u.id ASC")
+    for r in rows[:cap]:
+        if pref_col == "announcements" and not int(r["ann"]):
+            continue
+        if pref_col == "alerts" and not int(r["al"]):
+            continue
+        notify(r["id"], title, body_text, kind)
+
+
 def bump_session_version(uid):
     run("UPDATE users SET session_version=COALESCE(session_version,0)+1 WHERE id=?", (uid,))
 
 
 def delete_user(uid):
+    # Steps reference plans by plan_id (no user_id of their own): delete
+    # them explicitly before the plans so no orphan rows can survive.
+    try:
+        run("DELETE FROM action_plan_steps WHERE plan_id IN "
+            "(SELECT id FROM action_plans WHERE user_id=?)", (uid,))
+    except sqlite3.Error:
+        pass
     for t in ("feedback", "reports", "bookmarks", "search_history", "activity", "notifications",
               "ai_messages", "ai_conversations", "quiz_results", "guide_comments", "guide_reviews",
               "community_answers", "community_questions", "content_reports", "downloads", "success_stories",
-              "action_plans"):
+              "action_plans", "ai_feedback", "login_activity", "guide_views", "calculator_usage"):
         try:
             run(f"DELETE FROM {t} WHERE user_id=?", (uid,))
         except sqlite3.Error:
@@ -373,6 +458,8 @@ def security_and_csrf():
 @app.after_request
 def security_headers(resp):
     resp.headers["X-Content-Type-Options"] = "nosniff"
+    if IS_PROD or request.is_secure:
+        resp.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     resp.headers["X-Frame-Options"] = "DENY"
     resp.headers["Referrer-Policy"] = "no-referrer"
     resp.headers["Permissions-Policy"] = "camera=(), microphone=(self), geolocation=()"
@@ -394,6 +481,11 @@ def server_error(_e):
     return err("Something went wrong. Please try again.", 500)
 
 
+@app.errorhandler(413)
+def too_large(_e):
+    return err("Request is too large. Please send less data.", 413)
+
+
 # ---------- public ----------
 @app.get("/api/csrf")
 def csrf():
@@ -406,7 +498,11 @@ def csrf():
 @app.get("/health/")
 @app.get("/health")
 def health():
-    return jsonify({"status": "ok"})
+    try:
+        db_conn().execute("SELECT 1").fetchone()
+        return jsonify({"status": "ok", "db": "ok"})
+    except sqlite3.Error:
+        return jsonify({"status": "degraded", "db": "fail"}), 503
 
 
 @app.get("/api/site")
@@ -473,6 +569,8 @@ def template_download(tid):
 
 @app.post("/api/tools/scam-check")
 def scam_check():
+    if not rate_limit("scam:" + (request.remote_addr or ""), 60, 3600):
+        return err("Too many checks. Try again later.", 429)
     message = clean(body().get("message"), 5000)
     if not message:
         return err("Please paste a message to check.")
@@ -520,6 +618,10 @@ def register():
     if one("SELECT id FROM users WHERE email=?", (email,)):
         return err("An account with this email already exists. Please log in.", 409)
     uid = create_user(name, email, phone or None, password)
+    # Session fixation defence (B-03): drop any pre-login session and
+    # issue a fresh CSRF token with the authenticated session.
+    session.clear()
+    session["csrf"] = secrets.token_hex(24)
     session["userId"], session["sv"] = uid, 0
     return jsonify({"user": public_user(one("SELECT * FROM users WHERE id=?", (uid,)))}), 201
 
@@ -531,6 +633,10 @@ def login():
     if not rate_limit(f"login:{request.remote_addr}:{email}", 30, 15 * 60):
         return err("Too many login attempts. Try again later.", 429)
     u = one("SELECT * FROM users WHERE email=?", (email,))
+    if not u:
+        # Dummy check so an unknown email costs about the same time as a
+        # real password check (B-10: no user-enumeration via timing).
+        check_password_hash(_DUMMY_HASH, str(b.get("password") or ""))
     if not u or not check_password_hash(u["password_hash"], str(b.get("password") or "")):
         try:
             insert("login_activity", {"user_id": u["id"] if u else None, "email_masked": mask_email(email),
@@ -538,8 +644,12 @@ def login():
         except sqlite3.Error:
             pass
         return err("Invalid email or password.", 401)
-    if u["status"] == "blocked":
+    if u["status"] != "active":
         return err("Your account has been blocked by the administrator. Please contact the administrator.", 403)
+    # Session fixation defence (B-03): drop any pre-login session and
+    # issue a fresh CSRF token with the authenticated session.
+    session.clear()
+    session["csrf"] = secrets.token_hex(24)
     session["userId"] = u["id"]
     session["sv"] = int(u.get("session_version") or 0)
     try:
@@ -572,6 +682,14 @@ def change_password():
         return err("New password must be at least 8 characters with a letter and a number.")
     run("UPDATE users SET password_hash=? WHERE id=?",
         (generate_password_hash(b["newPassword"]), g.user["id"]))
+    # B-03: a password change invalidates every other session (a stolen
+    # session must not survive it). The current session stays valid by
+    # adopting the new version; all other sessions stop matching.
+    bump_session_version(g.user["id"])
+    session["sv"] = int(one("SELECT session_version FROM users WHERE id=?",
+                            (g.user["id"],))["session_version"])
+    audit(g.user["id"], "password_changed", g.user["id"], "Password changed by user")
+    activity(g.user["id"], "password_changed")
     return jsonify({"ok": True})
 
 
@@ -893,6 +1011,7 @@ def search():
 
 
 @app.get("/api/search/popular")
+@require_auth
 def search_popular():
     rows = all_rows("SELECT query, COUNT(*) AS c FROM search_history GROUP BY query ORDER BY c DESC LIMIT 8")
     return jsonify({"popular": [r["query"] for r in rows]})
@@ -943,9 +1062,14 @@ def bookmark_remove(gid):
 
 @app.post("/api/guides/<gid>/view")
 def guide_view(gid):
+    gid = clean(gid, 80)
+    if not any(x["id"] == gid for x in all_guides()):
+        return err("Guide not found.", 404)
+    if not rate_limit("gv:" + (request.remote_addr or ""), 120, 3600):
+        return err("Too many requests. Try again later.", 429)
     user = current_user()
     insert("guide_views", {"user_id": user["id"] if user else None,
-                           "guide_id": clean(gid, 80), "created_at": now()})
+                           "guide_id": gid, "created_at": now()})
     return jsonify({"ok": True})
 
 
@@ -953,11 +1077,15 @@ def guide_view(gid):
 @require_auth
 def profile_update():
     b = body()
-    name = clean(b.get("name"), 80) or g.user["name"]
-    phone, bio = clean(b.get("phone"), 20), clean(b.get("bio"), 300)
+    # B-02: only update fields present in the request body; an omitted
+    # field keeps its stored value (a partial PATCH must never wipe
+    # phone/bio or silently re-enable the public name).
+    name = clean(b.get("name"), 80) if "name" in b else g.user["name"]
+    phone = clean(b.get("phone"), 20) if "phone" in b else g.user["phone"]
+    bio = clean(b.get("bio"), 300) if "bio" in b else (g.user.get("bio") or "")
     color = b.get("avatarColor") if b.get("avatarColor") in ("blue", "green", "orange", "purple", "teal") else (g.user.get("avatar_color") or "blue")
     language = b.get("language") if b.get("language") in ("en", "hi") else (g.user.get("language") or "en")
-    pub = 0 if b.get("privacyPublicName") is False else 1
+    pub = (0 if b.get("privacyPublicName") is False else 1) if "privacyPublicName" in b else (1 if g.user.get("privacy_public_name") is None else int(g.user["privacy_public_name"]))
     if len(name) < 2:
         return err("Please enter your full name.")
     if phone and not re.match(r"^[+\d][\d\s-]{6,18}$", phone):
@@ -1038,12 +1166,23 @@ def action_plan_create():
     if existing:
         return jsonify({"plan": plan_view(existing, with_steps=True), "existing": True,
                         "message": "You already have an active action plan for this guide."}), 200
-    pid = insert("action_plans", {"user_id": g.user["id"], "guide_id": gid,
-                                  "title": clean(guide["title"], 240), "status": "active",
-                                  "created_at": now(), "updated_at": now()})
-    for i, text in enumerate(steps):
-        insert("action_plan_steps", {"plan_id": pid, "step_index": i, "text": text,
-                                     "done": 0, "done_at": None})
+    # B-08: plan + steps in a single transaction — a mid-loop failure
+    # must not leave a plan with missing steps.
+    conn = db_conn()
+    try:
+        cur = conn.execute(
+            "INSERT INTO action_plans(user_id,guide_id,title,status,created_at,updated_at) "
+            "VALUES(?,?,?,?,?,?)",
+            (g.user["id"], gid, clean(guide["title"], 240), "active", now(), now()))
+        pid = cur.lastrowid
+        for i, text in enumerate(steps):
+            conn.execute(
+                "INSERT INTO action_plan_steps(plan_id,step_index,text,done,done_at) "
+                "VALUES(?,?,?,?,?)", (pid, i, text, 0, None))
+        conn.commit()
+    except sqlite3.Error:
+        conn.rollback()
+        raise
     activity(g.user["id"], "create_action_plan", gid)
     return jsonify({"plan": plan_view(own_plan(pid), with_steps=True), "existing": False}), 201
 
@@ -1248,7 +1387,10 @@ def ai_chat():
     history = []
     if user:
         limit_row = one("SELECT value FROM app_settings WHERE key='ai_daily_limit'")
-        limit = int(limit_row["value"]) if limit_row else 50
+        try:
+            limit = int(limit_row["value"]) if limit_row else 50
+        except (TypeError, ValueError):
+            limit = 50
         used = one("SELECT COUNT(*) AS c FROM ai_messages WHERE user_id=? AND role='user' AND created_at LIKE ?",
                    (user["id"], now()[:10] + "%"))
         if int(used["c"]) >= limit:
@@ -1277,7 +1419,9 @@ def ai_chat():
                                          headers={"Content-Type": "application/json",
                                                   "Authorization": "Bearer " + os.environ["AI_API_KEY"]})
             with urllib.request.urlopen(req, timeout=20) as resp:
-                data = json.loads(resp.read().decode())
+                # B-10: cap the live-AI response read (64 KB) so a
+                # misbehaving AI_BASE_URL cannot return an unbounded body.
+                data = json.loads(resp.read(65536).decode())
             answer = data["choices"][0]["message"]["content"]
             if not answer:
                 raise ValueError("Empty AI response")
@@ -1291,7 +1435,8 @@ def ai_chat():
     message_id = None
     if user:
         message_id = insert("ai_messages", {"conversation_id": conversation_id, "user_id": user["id"],
-                                            "role": "assistant", "content": answer, "created_at": now()})
+                                            "role": "assistant", "content": answer, "mode": mode,
+                                            "created_at": now()})
         run("UPDATE ai_conversations SET updated_at=? WHERE id=?", (now(), conversation_id))
         activity(user["id"], "ai_question", message[:80])
     out = {"answer": answer, "mode": mode, "conversationId": conversation_id, "messageId": message_id,
@@ -1316,7 +1461,7 @@ def ai_conversation(cid):
     conv = one("SELECT * FROM ai_conversations WHERE id=? AND user_id=?", (cid, g.user["id"]))
     if not conv:
         return err("Conversation not found.", 404)
-    messages = all_rows("SELECT id,role,content,created_at FROM ai_messages WHERE conversation_id=? ORDER BY id ASC", (cid,))
+    messages = all_rows("SELECT id,role,content,mode,created_at FROM ai_messages WHERE conversation_id=? ORDER BY id ASC", (cid,))
     return jsonify({"conversation": conv, "messages": messages})
 
 
@@ -1333,6 +1478,8 @@ def ai_conversation_delete(cid):
 
 @app.post("/api/ai/feedback")
 def ai_feedback():
+    if not rate_limit("aifb:" + (request.remote_addr or ""), 30, 3600):
+        return err("Too many submissions. Try again later.", 429)
     user = current_user()
     b = body()
     mid = int(b["messageId"]) if str(b.get("messageId") or "").isdigit() else None
@@ -1363,14 +1510,22 @@ def quiz_categories():
 @app.get("/api/quiz/questions")
 def quiz_questions():
     cat, diff = clean(request.args.get("category"), 40), clean(request.args.get("difficulty"), 20)
+    try:
+        limit = int(request.args.get("limit") or 20)
+    except (TypeError, ValueError):
+        limit = 20
+    limit = max(1, min(limit, 50))
     rows = all_rows("SELECT * FROM quiz_questions WHERE active=1 ORDER BY id ASC")
     if cat:
         rows = [r for r in rows if r["category"] == cat]
     if diff:
         rows = [r for r in rows if r["difficulty"] == diff]
+    # B-10: shuffle per request so questions beyond the first page are
+    # reachable and the order varies; `limit` caps the batch.
+    random.shuffle(rows)
     return jsonify({"questions": [{"id": r["id"], "category": r["category"], "difficulty": r["difficulty"],
                                    "question": r["question"], "options": json.loads(r["options"])}
-                                  for r in rows[:20]]})
+                                  for r in rows[:limit]]})
 
 
 @app.post("/api/quiz/submit")
@@ -1494,6 +1649,8 @@ def guide_comments(gid):
 def guide_comment_add(gid):
     if not rate_limit(f"gc:{g.user['id']}", 40, 3600):
         return err("Too many comments. Try again later.", 429)
+    if not any(x["id"] == clean(gid, 80) for x in all_guides()):
+        return err("Guide not found.", 404)
     text = clean(body().get("body"), 1500)
     if len(text) < 2:
         return err("Write a comment first.")
@@ -1512,6 +1669,8 @@ def guide_review(gid):
     if not (1 <= rating <= 5):
         return err("Rating must be 1 to 5.")
     gid, text = clean(gid, 80), clean(body().get("body"), 1000)
+    if not any(x["id"] == gid for x in all_guides()):
+        return err("Guide not found.", 404)
     existing = one("SELECT id FROM guide_reviews WHERE user_id=? AND guide_id=?", (g.user["id"], gid))
     if existing:
         run("UPDATE guide_reviews SET rating=?,body=? WHERE id=?", (rating, text or None, existing["id"]))
@@ -1559,6 +1718,8 @@ def success_stories():
 
 @app.post("/api/tools/generate-letter")
 def generate_letter():
+    if not rate_limit("letter:" + (request.remote_addr or ""), 30, 3600):
+        return err("Too many requests. Try again later.", 429)
     b = body()
     kind = clean(b.get("kind"), 30)
     name = clean(b.get("name"), 80) or "[Your Name]"
@@ -1589,6 +1750,10 @@ def forgot():
     email = clean(body().get("email"), 120).lower()
     if not rate_limit("forgot:" + (request.remote_addr or ""), 10, 3600):
         return err("Too many attempts. Try again later.", 429)
+    # B-10: also throttle per target email (3/hr) so rotating IPs cannot
+    # flood the admins with reset-request notifications for one user.
+    if not rate_limit("forgot-email:" + email, 3, 3600):
+        return err("Too many attempts. Try again later.", 429)
     u = one("SELECT * FROM users WHERE email=?", (email,))
     if u and u["role"] != "admin":
         for a in all_rows("SELECT id FROM users WHERE role='admin'"):
@@ -1603,6 +1768,11 @@ def forgot():
 def reset_password():
     b = body()
     email, code = clean(b.get("email"), 120).lower(), clean(b.get("code"), 20)
+    # B-01: the 6-digit code must not be brute-forceable — 5 attempts
+    # per hour per email+IP, and the code is invalidated after 5 wrong
+    # guesses even from different IPs.
+    if not rate_limit(f"reset:{email}:{request.remote_addr or ''}", 5, 3600):
+        return err("Too many reset attempts. Ask the administrator for a new code.", 429)
     if not valid_password(b.get("newPassword")):
         return err("New password must be at least 8 characters with a letter and a number.")
     u = one("SELECT * FROM users WHERE email=?", (email,))
@@ -1611,9 +1781,25 @@ def reset_password():
     row = one("SELECT value FROM app_settings WHERE key=?", (f"reset:{u['id']}",))
     if not row:
         return err("Invalid email or reset code.")
-    stored_hash, _, expiry = str(row["value"]).partition(":")
+    # Stored value: "sha256hex:expiry_ms[:failures]".
+    parts = str(row["value"]).split(":")
+    stored_hash = parts[0]
+    try:
+        expiry = float(parts[1]) if len(parts) > 1 else 0
+    except (TypeError, ValueError):
+        expiry = 0
+    try:
+        failures = int(parts[2]) if len(parts) > 2 else 0
+    except (TypeError, ValueError):
+        failures = 0
     given = hashlib.sha256(code.encode()).hexdigest()
-    if not secrets.compare_digest(given, stored_hash) or time.time() * 1000 > float(expiry or 0):
+    if not secrets.compare_digest(given, stored_hash) or time.time() * 1000 > expiry:
+        failures += 1
+        if failures >= 5:
+            run("DELETE FROM app_settings WHERE key=?", (f"reset:{u['id']}",))
+        else:
+            run("UPDATE app_settings SET value=? WHERE key=?",
+                (f"{stored_hash}:{parts[1] if len(parts) > 1 else 0}:{failures}", f"reset:{u['id']}"))
         return err("Reset code is invalid or expired. Ask the administrator for a new code.")
     run("UPDATE users SET password_hash=? WHERE id=?", (generate_password_hash(b["newPassword"]), u["id"]))
     bump_session_version(u["id"])
@@ -1705,8 +1891,7 @@ def admin_guide_create():
     except sqlite3.IntegrityError:
         return err("A guide with this slug already exists.", 409)
     audit(g.user["id"], "create_guide", None, slug)
-    for u in all_rows("SELECT id FROM users WHERE status='active'")[:500]:
-        notify(u["id"], "New guide: " + title, summary, "guide")
+    notify_fanout("New guide: " + title, summary, "guide", cap=500)
     return jsonify({"ok": True, "id": gid, "slug": slug}), 201
 
 
@@ -1759,11 +1944,16 @@ def admin_announcement_create():
     publish_at = clean(b.get("publishAt"), 40) or now()
     if len(title) < 4 or len(text) < 5:
         return err("Add announcement title and message.")
+    # B-10: publish_at must be ISO-8601; a malformed value would compare
+    # lexicographically against now() and publish immediately or never.
+    try:
+        datetime.fromisoformat(publish_at.replace("Z", "+00:00"))
+    except ValueError:
+        return err("Publish time must be an ISO-8601 date-time.")
     aid = insert("announcements", {"title": title, "body": text, "kind": kind,
                                    "publish_at": publish_at, "created_at": now()})
     if publish_at <= now():
-        for u in all_rows("SELECT id FROM users WHERE status='active'")[:1000]:
-            notify(u["id"], title, text, kind)
+        notify_fanout(title, text, kind, cap=1000)
     audit(g.user["id"], "announcement", None, title)
     return jsonify({"ok": True, "id": aid}), 201
 
