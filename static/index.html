@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dukh Harta, Sukh Karta — Removes Sorrow, Brings Happiness</title>
-<meta name="description" content="Free public help and problem-solving platform in Hindi and English: government services, finance, cybersecurity, education, health, daily life, AI assistant, quizzes and community support.">
+<meta name="description" content="Free public help and problem-solving platform: government services, finance, cybersecurity, education, health, daily life, AI assistant, quizzes and community support. Hindi interface, English guides.">
 <meta property="og:title" content="Dukh Harta, Sukh Karta">
 <meta property="og:description" content="Removes Sorrow, Brings Happiness. Free help for everyday problems.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/logo.svg">
+<meta property="og:image" content="https://dukharta.pythonanywhere.com/logo.svg">
 <meta name="theme-color" content="#0b3d91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Dukh Harta, Sukh Karta","description":"Free public help and problem-solving platform.","inLanguage":["en","hi"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Dukh Harta, Sukh Karta","description":"Free public help and problem-solving platform. Hindi interface, English guides.","inLanguage":["en"]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div id="offlineBar" class="offline-bar" hidden>You are offline. Saved guides on this device still work. / आप ऑफ़लाइन हैं।</div>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <section id="authView" class="auth-wrap">
   <div class="auth-brand">
-    <img src="/logo.svg" alt="S logo" class="auth-logo" loading="lazy">
+    <img src="/logo.svg" alt="Dukh Harta, Sukh Karta logo" class="auth-logo" loading="lazy">
     <h1 data-site-name>Dukh Harta, Sukh Karta</h1>
     <p class="tagline" data-site-tagline>Removes Sorrow • Brings Happiness</p>
-    <p class="auth-sub" data-i18n="authSub">Free help for everyday problems — government services, money, cyber safety, education, health and daily life. In Hindi and English.</p>
+    <p class="auth-sub" data-i18n="authSub">Free help for everyday problems — government services, money, cyber safety, education, health and daily life. Hindi interface, English guides.</p>
     <div class="row">
       <button type="button" class="btn ghost small-btn" data-lang-toggle>हिंदी / English</button>
       <button type="button" class="btn ghost small-btn" data-theme-toggle>🌙 Dark</button>
@@ -36,9 +37,9 @@
     </div>
   </div>
   <div class="auth-card glass">
-    <div class="tabs" role="tablist">
-      <button id="tabLogin" class="tab active" type="button" data-i18n="login">Log in</button>
-      <button id="tabRegister" class="tab" type="button" data-i18n="register">Create account</button>
+    <div class="tabs" role="tablist" aria-label="Log in or create account">
+      <button id="tabLogin" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="loginForm" data-i18n="login">Log in</button>
+      <button id="tabRegister" class="tab" type="button" role="tab" aria-selected="false" aria-controls="registerForm" data-i18n="register">Create account</button>
     </div>
     <form id="loginForm" novalidate>
       <h2>Welcome back</h2>
@@ -48,14 +49,9 @@
         <span class="pw"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password">
         <button type="button" class="pw-toggle btn ghost small-btn" data-target="loginPassword">Show</button></span>
       </label>
-      <p id="loginError" class="error" hidden></p>
+      <p id="loginError" class="error" hidden role="alert"></p>
       <button id="loginBtn" class="btn primary big" type="submit" data-i18n="login">Log in</button>
-      <div class="demo-row">
-        <button type="button" id="demoAdmin" class="btn ghost">Demo Admin</button>
-        <button type="button" id="demoUser" class="btn ghost">Demo User</button>
-      </div>
-      <p class="muted small" data-i18n="demoNote">Demo accounts are for testing only. The administrator must set a real admin password before public launch.</p>
-      <button type="button" id="guestBtn" class="btn link" data-i18n="guest">Browse as guest (read-only)</button>
+      <button type="button" id="guestBtn" class="btn link" data-i18n="guest">Browse as guest (no account needed)</button>
       <button type="button" id="forgotBtn" class="btn link" data-i18n="forgot">Forgot password?</button>
     </form>
     <form id="registerForm" hidden novalidate>
@@ -68,7 +64,7 @@
         <span class="pw"><input id="regPassword" type="password" autocomplete="new-password" required placeholder="At least 8 characters, letter + number">
         <button type="button" class="pw-toggle btn ghost small-btn" data-target="regPassword">Show</button></span>
       </label>
-      <p id="regError" class="error" hidden></p>
+      <p id="regError" class="error" hidden role="alert"></p>
       <button id="regBtn" class="btn primary big" type="submit" data-i18n="register">Create account</button>
     </form>
     <form id="forgotForm" hidden novalidate>
@@ -89,7 +85,7 @@
 
 <div id="appView" hidden>
   <header class="header">
-    <a class="brand" href="#" data-nav="home"><img src="/logo.svg" alt="S logo"><span><strong data-site-name>Dukh Harta, Sukh Karta</strong><small data-site-tagline>Removes Sorrow • Brings Happiness</small></span></a>
+    <a class="brand" href="#" data-nav="home"><img src="/logo.svg" alt="Dukh Harta, Sukh Karta logo"><span><strong data-site-name>Dukh Harta, Sukh Karta</strong><small data-site-tagline>Removes Sorrow • Brings Happiness</small></span></a>
     <nav class="nav" aria-label="Main">
       <button data-nav="home" data-i18n="home">Home</button>
       <button data-nav="guides" data-i18n="guides">Guides</button>
@@ -115,7 +111,7 @@
   </header>
   <main id="main"></main>
   <footer class="footer">
-    <img src="/logo.svg" alt="S logo" loading="lazy">
+    <img src="/logo.svg" alt="Dukh Harta, Sukh Karta logo" loading="lazy">
     <div><strong data-site-name>Dukh Harta, Sukh Karta</strong> — <span data-site-tagline>Removes Sorrow • Brings Happiness</span>
     <p data-i18n="footerNote">Free for everyone. Personal data is never shared publicly. Emergency 112. Online money fraud 1930. This site is not affiliated with any government department.</p>
     <p><a href="#" data-nav="privacy" data-i18n="privacy">Privacy Policy</a> · <a href="#" data-nav="terms" data-i18n="terms">Terms of Use</a> · <a href="/sitemap.xml">Sitemap</a></p></div>
