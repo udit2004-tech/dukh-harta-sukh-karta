@@ -4,11 +4,14 @@ const esc=(v)=>String(v==null?'':v).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&
 let csrf='',me=null,guest=false,categories=[],guides=[],templates=[],helplines=[],centres=null,activeCat='all',savedOnly=false,bookmarked=new Set();
 let lang=localStorage.getItem('dhsk-lang')||'en';
 const I18N={
-en:{authSub:'Free help for everyday problems — government services, money, cyber safety, education, health and daily life. In Hindi and English.',authPoint1:'Admin protected',authPoint1d:'Fake and fraudulent users can be blocked and removed.',authPoint2:'Your data stays private',authPoint2d:'Your email and phone are never shown to other users.',authPoint3:'AI assistant and guides',authPoint3d:'Ask in Hindi or English, or follow step-by-step guides.',login:'Log in',register:'Create account',loginSub:'Administrator and users log in here.',demoNote:'Demo accounts are for testing only. The administrator must set a real admin password before public launch.',guest:'Browse as guest (read-only)',forgot:'Forgot password?',createAccount:'Create your free account',regSub:'Your email and phone are never shown to other users.',fullName:'Full name',phoneOpt:'Phone (optional)',forgotSub:'Enter your email. The administrator will be notified and can give you a one-time reset code after verifying your identity.',resetCode:'Reset code (if admin gave you one)',newPassword:'New password',requestReset:'Request reset',resetPassword:'Reset password',back:'Back',home:'Home',guides:'Guides',centres:'Centres',ai:'AI Assistant',tools:'Tools',quiz:'Quiz',community:'Community',dashboard:'My Dashboard',actionPlan:'My Action Plan',addToPlan:'Add to My Action Plan',listenGuide:'Guide Suniye / Listen',pause:'Pause',resume:'Resume',stop:'Stop',speed:'Speed',speaking:'Speaking…',paused:'Paused',listenReady:'Tap Listen to hear this guide.',listenDone:'Finished listening.',listenUnsupported:'Listening is not supported in this browser. Please read the guide, or try Chrome.',listenChecking:'Checking voice…',listenNoVoice:'No voice is available in this browser/device, so the guide cannot be read aloud here. Try Chrome on your phone.',listenFailed:'Sorry, the guide could not be read aloud in this browser/device. Please read the guide, or try Chrome on your phone.',listenNote:'Guide text is in English; Hindi mode uses a Hindi voice for the same text.',admin:'Admin',install:'Install App',footerNote:'Free for everyone. Personal data is never shared publicly. Emergency 112. Online money fraud 1930. This site is not affiliated with any government department.',privacy:'Privacy Policy',terms:'Terms of Use',search:'Search a problem, for example UPI fraud, PAN card, EMI...',findSolution:'Find a Solution',askAI:'Ask AI Assistant',checkScam:'Check a Scam Message',reportIssue:'Report an Issue',chooseArea:'Choose Your Area',templates:'Free Templates',helplines:'Emergency & Helplines',announcements:'Announcements',saved:'Saved',logout:'Log out',loading:'Loading...',noResults:'No results. Try another word.'},
-hi:{authSub:'रोज़ की समस्याओं के लिए मुफ़्त मदद — सरकारी सेवाएँ, पैसा, साइबर सुरक्षा, शिक्षा, स्वास्थ्य और दैनिक जीवन। हिंदी और English में।',authPoint1:'Admin सुरक्षा',authPoint1d:'फ़र्ज़ी और धोखाधड़ी वाले उपयोगकर्ता ब्लॉक और हटाए जा सकते हैं।',authPoint2:'आपका डेटा निजी है',authPoint2d:'आपका email और phone दूसरे उपयोगकर्ताओं को कभी नहीं दिखाया जाता।',authPoint3:'AI सहायक और गाइड',authPoint3d:'हिंदी या English में पूछें, या चरण-दर-चरण गाइड देखें।',login:'लॉग इन',register:'खाता बनाएँ',loginSub:'Administrator और उपयोगकर्ता यहाँ लॉग इन करें।',demoNote:'Demo खाते केवल परीक्षण के लिए हैं। सार्वजनिक शुरुआत से पहले administrator असली पासवर्ड सेट करें।',guest:'मेहमान के रूप में देखें (केवल पढ़ना)',forgot:'पासवर्ड भूल गए?',createAccount:'अपना मुफ़्त खाता बनाएँ',regSub:'आपका email और phone दूसरे उपयोगकर्ताओं को कभी नहीं दिखाया जाता।',fullName:'पूरा नाम',phoneOpt:'Phone (वैकल्पिक)',forgotSub:'अपना email लिखें। Administrator को सूचना मिलेगी और पहचान सत्यापित करके वे एक बार का reset code दे सकते हैं।',resetCode:'Reset code (अगर admin ने दिया हो)',newPassword:'नया पासवर्ड',requestReset:'Reset माँगें',resetPassword:'पासवर्ड बदलें',back:'वापस',home:'होम',guides:'गाइड',centres:'केंद्र',ai:'AI सहायक',tools:'टूल',quiz:'क्विज़',community:'समुदाय',dashboard:'मेरा डैशबोर्ड',actionPlan:'मेरा एक्शन प्लान',addToPlan:'मेरे एक्शन प्लान में जोड़ें',listenGuide:'Guide Suniye / सुनें',pause:'रोकें (Pause)',resume:'फिर शुरू करें',stop:'बंद करें',speed:'गति',speaking:'बोल रहा है…',paused:'रुका हुआ है',listenReady:'गाइड सुनने के लिए Listen दबाएँ।',listenDone:'सुनना पूरा हुआ।',listenUnsupported:'इस browser में सुनने की सुविधा नहीं है। कृपया गाइड पढ़ें, या Chrome आज़माएँ।',listenChecking:'आवाज़ जाँच रहे हैं…',listenNoVoice:'इस browser/device में कोई आवाज़ उपलब्ध नहीं है, इसलिए यहाँ गाइड सुनाई नहीं जा सकती। कृपया अपने phone पर Chrome आज़माएँ।',listenFailed:'माफ़ करें, इस browser/device में गाइड सुनाई नहीं जा सकी। कृपया गाइड पढ़ें, या अपने phone पर Chrome आज़माएँ।',listenNote:'गाइड का text English में है; Hindi mode में उसी text को Hindi आवाज़ में सुनाया जाता है।',admin:'Admin',install:'ऐप इंस्टॉल करें',footerNote:'सभी के लिए मुफ़्त। निजी डेटा कभी सार्वजनिक नहीं किया जाता। आपातकाल 112। ऑनलाइन धोखाधड़ी 1930। यह साइट किसी सरकारी विभाग से जुड़ी नहीं है।',privacy:'गोपनीयता नीति',terms:'उपयोग की शर्तें',search:'समस्या खोजें, जैसे UPI fraud, PAN card, EMI...',findSolution:'समाधान खोजें',askAI:'AI सहायक से पूछें',checkScam:'संदिग्ध संदेश जाँचें',reportIssue:'समस्या रिपोर्ट करें',chooseArea:'अपना क्षेत्र चुनें',templates:'मुफ़्त टेम्पलेट',helplines:'आपातकाल और हेल्पलाइन',announcements:'घोषणाएँ',saved:'सहेजे हुए',logout:'लॉग आउट',loading:'लोड हो रहा है...',noResults:'कोई परिणाम नहीं। दूसरा शब्द आज़माएँ।'}};
+en:{authSub:'Free help for everyday problems — government services, money, cyber safety, education, health and daily life. Hindi interface, English guides.',authPoint1:'Admin protected',authPoint1d:'Fake and fraudulent users can be blocked and removed.',authPoint2:'Your data stays private',authPoint2d:'Your email and phone are never shown to other users.',authPoint3:'AI assistant and guides',authPoint3d:'Ask in Hindi or English, or follow step-by-step guides.',login:'Log in',register:'Create account',loginSub:'Administrator and users log in here.',guest:'Browse as guest (no account needed)',forgot:'Forgot password?',createAccount:'Create your free account',regSub:'Your email and phone are never shown to other users.',fullName:'Full name',phoneOpt:'Phone (optional)',forgotSub:'Enter your email. The administrator will be notified and can give you a one-time reset code after verifying your identity.',resetCode:'Reset code (if admin gave you one)',newPassword:'New password',requestReset:'Request reset',resetPassword:'Reset password',back:'Back',home:'Home',guides:'Guides',centres:'Centres',ai:'AI Assistant',tools:'Tools',quiz:'Quiz',community:'Community',dashboard:'My Dashboard',actionPlan:'My Action Plan',addToPlan:'Add to My Action Plan',listenGuide:'Guide Suniye / Listen',pause:'Pause',resume:'Resume',stop:'Stop',speed:'Speed',speaking:'Speaking…',paused:'Paused',listenReady:'Tap Listen to hear this guide.',listenDone:'Finished listening.',listenUnsupported:'Listening is not supported in this browser. Please read the guide, or try Chrome.',listenChecking:'Checking voice…',listenNoVoice:'No voice is available in this browser/device, so the guide cannot be read aloud here. Try Chrome on your phone.',listenFailed:'Sorry, the guide could not be read aloud in this browser/device. Please read the guide, or try Chrome on your phone.',listenNote:'Guide text is in English; Hindi mode uses a Hindi voice for the same text.',admin:'Admin',install:'Install App',footerNote:'Free for everyone. Personal data is never shared publicly. Emergency 112. Online money fraud 1930. This site is not affiliated with any government department.',privacy:'Privacy Policy',terms:'Terms of Use',search:'Search a problem, for example UPI fraud, PAN card, EMI...',findSolution:'Find a Solution',askAI:'Ask AI Assistant',checkScam:'Check a Scam Message',reportIssue:'Report an Issue',chooseArea:'Choose Your Area',templates:'Free Templates',helplines:'Emergency & Helplines',announcements:'Announcements',saved:'Saved',logout:'Log out',loading:'Loading...',noResults:'No results. Try another word.'},
+hi:{authSub:'रोज़ की समस्याओं के लिए मुफ़्त मदद — सरकारी सेवाएँ, पैसा, साइबर सुरक्षा, शिक्षा, स्वास्थ्य और दैनिक जीवन। Hindi interface, English guides.',authPoint1:'Admin सुरक्षा',authPoint1d:'फ़र्ज़ी और धोखाधड़ी वाले उपयोगकर्ता ब्लॉक और हटाए जा सकते हैं।',authPoint2:'आपका डेटा निजी है',authPoint2d:'आपका email और phone दूसरे उपयोगकर्ताओं को कभी नहीं दिखाया जाता।',authPoint3:'AI सहायक और गाइड',authPoint3d:'हिंदी या English में पूछें, या चरण-दर-चरण गाइड देखें।',login:'लॉग इन',register:'खाता बनाएँ',loginSub:'Administrator और उपयोगकर्ता यहाँ लॉग इन करें।',guest:'मेहमान के रूप में देखें (खाता ज़रूरी नहीं)',forgot:'पासवर्ड भूल गए?',createAccount:'अपना मुफ़्त खाता बनाएँ',regSub:'आपका email और phone दूसरे उपयोगकर्ताओं को कभी नहीं दिखाया जाता।',fullName:'पूरा नाम',phoneOpt:'Phone (वैकल्पिक)',forgotSub:'अपना email लिखें। Administrator को सूचना मिलेगी और पहचान सत्यापित करके वे एक बार का reset code दे सकते हैं।',resetCode:'Reset code (अगर admin ने दिया हो)',newPassword:'नया पासवर्ड',requestReset:'Reset माँगें',resetPassword:'पासवर्ड बदलें',back:'वापस',home:'होम',guides:'गाइड',centres:'केंद्र',ai:'AI सहायक',tools:'टूल',quiz:'क्विज़',community:'समुदाय',dashboard:'मेरा डैशबोर्ड',actionPlan:'मेरा एक्शन प्लान',addToPlan:'मेरे एक्शन प्लान में जोड़ें',listenGuide:'Guide Suniye / सुनें',pause:'रोकें (Pause)',resume:'फिर शुरू करें',stop:'बंद करें',speed:'गति',speaking:'बोल रहा है…',paused:'रुका हुआ है',listenReady:'गाइड सुनने के लिए Listen दबाएँ।',listenDone:'सुनना पूरा हुआ।',listenUnsupported:'इस browser में सुनने की सुविधा नहीं है। कृपया गाइड पढ़ें, या Chrome आज़माएँ।',listenChecking:'आवाज़ जाँच रहे हैं…',listenNoVoice:'इस browser/device में कोई आवाज़ उपलब्ध नहीं है, इसलिए यहाँ गाइड सुनाई नहीं जा सकती। कृपया अपने phone पर Chrome आज़माएँ।',listenFailed:'माफ़ करें, इस browser/device में गाइड सुनाई नहीं जा सकी। कृपया गाइड पढ़ें, या अपने phone पर Chrome आज़माएँ।',listenNote:'गाइड का text English में है; Hindi mode में उसी text को Hindi आवाज़ में सुनाया जाता है।',admin:'Admin',install:'ऐप इंस्टॉल करें',footerNote:'सभी के लिए मुफ़्त। निजी डेटा कभी सार्वजनिक नहीं किया जाता। आपातकाल 112। ऑनलाइन धोखाधड़ी 1930। यह साइट किसी सरकारी विभाग से जुड़ी नहीं है।',privacy:'गोपनीयता नीति',terms:'उपयोग की शर्तें',search:'समस्या खोजें, जैसे UPI fraud, PAN card, EMI...',findSolution:'समाधान खोजें',askAI:'AI सहायक से पूछें',checkScam:'संदिग्ध संदेश जाँचें',reportIssue:'समस्या रिपोर्ट करें',chooseArea:'अपना क्षेत्र चुनें',templates:'मुफ़्त टेम्पलेट',helplines:'आपातकाल और हेल्पलाइन',announcements:'घोषणाएँ',saved:'सहेजे हुए',logout:'लॉग आउट',loading:'लोड हो रहा है...',noResults:'कोई परिणाम नहीं। दूसरा शब्द आज़माएँ।'}};
 const t=(k)=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
 function applyI18n(){document.documentElement.lang=lang==='hi'?'hi':'en';$$('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;setTimeout(()=>el.hidden=true,3400);}
+// F-10: debounce fast-typing search inputs (~300 ms) so a slow earlier
+// response cannot overwrite newer results.
+function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
 async function api(method,url,body){
   if(method!=='GET'&&!csrf){const r=await fetch('/api/csrf');csrf=(await r.json()).csrfToken;}
   const r=await fetch(url,{method,headers:{'Content-Type':'application/json',...(method!=='GET'?{'x-csrf-token':csrf}:{})},body:body?JSON.stringify(body):undefined});
@@ -19,13 +22,22 @@ async function api(method,url,body){
 const get=(u)=>api('GET',u),post=(u,b)=>api('POST',u,b||{}),patch=(u,b)=>api('PATCH',u,b||{}),del=(u)=>api('DELETE',u);
 function highlight(text,q){const e=esc(text);if(!q)return e;try{return e.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');}catch(_){return e;}}
 let currentPage='home';
-function nav(page){stopGuideSpeech();currentPage=page;$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===page));
+let pendingCentreTab='gov'; // F-01: home card / search deep-link target for Centres
+const PAGE_TITLES={home:'Home',guides:'Guides',centres:'Centres',ai:'AI Assistant',tools:'Tools',quiz:'Quiz',community:'Community',plans:'My Action Plan',dashboard:'My Dashboard',admin:'Admin',privacy:'Privacy Policy',terms:'Terms of Use',feedback:'Feedback',report:'Report an Issue'};
+function nav(page){stopGuideSpeech();
+  // F-08: leaving the quiz page stops its timer so an abandoned quiz can
+  // never submit itself against a detached DOM.
+  if(quizState&&quizState.timer){clearInterval(quizState.timer);quizState.timer=null;}
+  currentPage=page;$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===page));
+  document.title=(PAGE_TITLES[page]||'Home')+' — Dukh Harta, Sukh Karta';
   const render={home:renderHome,guides:renderGuides,centres:renderCentres,ai:renderAI,tools:renderTools,quiz:renderQuiz,community:renderCommunity,plans:renderActionPlans,dashboard:renderDashboard,admin:renderAdmin,privacy:renderPrivacy,terms:renderTerms,feedback:renderFeedback,report:renderReport};
   $('#main').innerHTML='<p class="muted">'+esc(t('loading'))+'</p>';
-  (render[page]||renderHome)().catch(e=>{$('#main').innerHTML='<div class="card"><p class="error">'+esc(e.message)+'</p><button class="btn primary" onclick="location.reload()">Reload</button></div>';});
+  (render[page]||renderHome)().then(()=>{const h1=$('#main h1');if(h1){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true});}}).catch(e=>{$('#main').innerHTML='<div class="card"><p class="error">'+esc(e.message)+'</p><button class="btn primary" onclick="location.reload()">Reload</button></div>';});
   window.scrollTo(0,0);}
 document.addEventListener('click',(e)=>{
-  const n=e.target.closest('[data-nav]');if(n){e.preventDefault();if(n.dataset.nav==='plans')currentPlanId=null;nav(n.dataset.nav);}
+  const n=e.target.closest('[data-nav]');if(n){e.preventDefault();if(n.dataset.nav==='plans')currentPlanId=null;
+    if(n.dataset.centreTarget)pendingCentreTab=n.dataset.centreTarget;
+    nav(n.dataset.nav);}
   const lt=e.target.closest('[data-lang-toggle]');if(lt){stopGuideSpeech();lang=lang==='hi'?'en':'hi';localStorage.setItem('dhsk-lang',lang);applyI18n();if(!$('#appView').hidden)nav(currentPage);}
   const th=e.target.closest('[data-theme-toggle]');if(th){document.body.classList.toggle('dark');localStorage.setItem('dhsk-theme',document.body.classList.contains('dark')?'dark':'light');}
 });
@@ -46,6 +58,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catc
 function showAuth(which){
   $('#loginForm').hidden=which!=='login';$('#registerForm').hidden=which!=='register';$('#forgotForm').hidden=which!=='forgot';
   $('#tabLogin').classList.toggle('active',which==='login');$('#tabRegister').classList.toggle('active',which==='register');
+  $('#tabLogin').setAttribute('aria-selected',which==='login'?'true':'false');
+  $('#tabRegister').setAttribute('aria-selected',which==='register'?'true':'false');
 }
 $('#tabLogin').onclick=()=>showAuth('login');$('#tabRegister').onclick=()=>showAuth('register');
 $('#forgotBtn').onclick=()=>showAuth('forgot');$('#backLoginBtn').onclick=()=>showAuth('login');
@@ -57,8 +71,6 @@ $('#loginForm').onsubmit=async(e)=>{e.preventDefault();$('#loginError').hidden=t
 $('#registerForm').onsubmit=async(e)=>{e.preventDefault();$('#regError').hidden=true;$('#regBtn').disabled=true;
   try{const d=await post('/api/auth/register',{name:$('#regName').value,email:$('#regEmail').value,phone:$('#regPhone').value,password:$('#regPassword').value});await afterLogin(d.user);}
   catch(err){$('#regError').textContent=err.message;$('#regError').hidden=false;}finally{$('#regBtn').disabled=false;}};
-$('#demoAdmin').onclick=()=>{$('#loginEmail').value='admin@dukhharta.local';$('#loginPassword').value='Admin@123';$('#loginForm').requestSubmit();};
-$('#demoUser').onclick=()=>{$('#loginEmail').value='user@demo.local';$('#loginPassword').value='User@123';$('#loginForm').requestSubmit();};
 $('#guestBtn').onclick=async()=>{me=null;guest=true;await enterApp();};
 $('#forgotForm').onsubmit=async(e)=>{e.preventDefault();
   try{const d=await post('/api/auth/forgot',{email:$('#forgotEmail').value});$('#forgotMsg').textContent=d.message;}
@@ -131,6 +143,8 @@ async function openGuide(id){
   <h3>Step by step</h3><ol>${g.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
   <div class="warn"><strong>Do not:</strong> ${esc(g.dont||'')}</div>
   <p><strong>Report / help:</strong> ${esc(g.report||'')}</p>
+  ${g.disclaimer?`<div class="warn">${esc(g.disclaimer)}</div>`:''}
+  <p class="muted small">Last reviewed: ${esc(g.lastReviewed||'—')}. Guidance only — verify important details on the official website.</p>
   <div class="row"><button class="btn primary small-btn" id="copyGuideBtn">Copy Guide</button>
   <button class="btn ghost small-btn" data-save="${esc(g.id)}">${bookmarked.has(g.id)?'⭐ Saved':'☆ Save'}</button>
   <button class="btn green small-btn" data-plan="${esc(g.id)}">✅ ${esc(t('addToPlan'))}</button>
@@ -148,12 +162,12 @@ async function loadGuideComments(id){
   try{
     const d=await get('/api/guides/'+encodeURIComponent(id)+'/comments');
     box.innerHTML=`<h3>Rating ${d.rating.average?('⭐ '+d.rating.average+' ('+d.rating.count+')'):'— not rated yet'}</h3>
-    ${me?`<div class="row"><select id="rateSel" style="width:auto"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+    ${me?`<div class="row"><select id="rateSel" style="width:auto" aria-label="Rate this guide from 1 to 5"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
     <button class="btn green small-btn" id="rateBtn">Rate this guide</button></div>
     <label>Your comment<textarea id="commentText" rows="2" placeholder="Helpful comment, no personal data"></textarea></label>
     <button class="btn primary small-btn" id="commentBtn">Post Comment</button>`
     :'<p class="muted">Log in to rate and comment.</p>'}
-    <div>${d.comments.length?d.comments.map(c=>`<div class="list-item"><strong>${esc(c.author)}</strong> <span class="muted small">${esc(c.createdAt.slice(0,10))}</span><p>${esc(c.body)}</p>
+    <div>${d.comments.length?d.comments.map(c=>`<div class="list-item"><strong>${esc(c.author)}</strong> <span class="muted small">${esc((c.createdAt||'').slice(0,10))}</span><p>${esc(c.body)}</p>
     ${me?`<button class="btn ghost small-btn" data-report-content="comment:${c.id}">Report</button>`:''}</div>`).join(''):'<p class="muted">No comments yet.</p>'}</div>`;
     const rb=$('#rateBtn');if(rb)rb.onclick=async()=>{try{await post('/api/guides/'+encodeURIComponent(id)+'/review',{rating:Number($('#rateSel').value)});toast('Thanks for rating.');loadGuideComments(id);}catch(e){toast(e.message);}};
     const cb=$('#commentBtn');if(cb)cb.onclick=async()=>{try{await post('/api/guides/'+encodeURIComponent(id)+'/comments',{body:$('#commentText').value});toast('Comment posted.');loadGuideComments(id);}catch(e){toast(e.message);}};
@@ -163,11 +177,24 @@ async function loadGuideComments(id){
       try{await post('/api/content/report',{targetType:type,targetId:tid,reason});toast('Reported to moderator. Thank you.');}catch(e){toast(e.message);}});
   }catch(e){box.innerHTML='<p class="error">'+esc(e.message)+'</p>';}
 }
+let lastModalOpener=null;
 function openModal(html){
   if(!html||!String(html).trim()){toast('Nothing to show yet. Please try again.');return false;}
+  lastModalOpener=document.activeElement;
   $('#modalBody').innerHTML=html;$('#guideModal').hidden=false;$('#modalClose').focus();return true;
 }
-function closeModal(){stopGuideSpeech();$('#guideModal').hidden=true;$('#modalBody').innerHTML='';}
+function closeModal(){stopGuideSpeech();$('#guideModal').hidden=true;$('#modalBody').innerHTML='';
+  // F-04: return focus to whatever opened the modal.
+  if(lastModalOpener&&document.contains(lastModalOpener)){lastModalOpener.focus();lastModalOpener=null;}}
+// F-04: keep Tab inside the modal while it is open.
+$('#guideModal').addEventListener('keydown',(e)=>{
+  if(e.key!=='Tab'||$('#guideModal').hidden)return;
+  const els=[...$('#guideModal').querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>!el.disabled&&el.offsetParent!==null);
+  if(!els.length)return;
+  const first=els[0],last=els[els.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
 $('#guideModal').hidden=true;$('#modalBody').innerHTML='';
 $('#modalClose').onclick=closeModal;
 $('#guideModal').addEventListener('click',(e)=>{if(e.target.id==='guideModal')closeModal();});
@@ -361,8 +388,10 @@ function bindListenControls(guide){
   if(rate)rate.onchange=()=>{
     const r=Number(rate.value);
     if(GUIDE_SPEECH_RATES.includes(r))speechState.rate=r;
-    // Utterance rate cannot change mid-speech: restart current chunk.
-    if(speechState.status==='speaking'||speechState.status==='paused'){
+    // Utterance rate cannot change mid-speech: restart the current chunk
+    // only while speaking. While paused, keep the paused state — the new
+    // rate applies to the next chunk on resume (F-15).
+    if(speechState.status==='speaking'){
       speechState.token+=1;const token=speechState.token;
       speechSynthesis.cancel();
       setTimeout(()=>speakNextChunk(token),60);
@@ -377,40 +406,42 @@ window.addEventListener('beforeunload',()=>{if(speechSupported())speechSynthesis
 async function renderHome(){
   const ann=await get('/api/announcements').catch(()=>({announcements:[]}));
   $('#main').innerHTML=`
-  <section class="hero card"><img src="/logo.svg" alt="S logo" class="hero-logo">
+  <section class="hero card"><img src="/logo.svg" alt="Dukh Harta, Sukh Karta logo" class="hero-logo">
   <h1>Dukh Harta, Sukh Karta</h1><p class="tagline">Removes Sorrow • Brings Happiness</p>
   <p>${lang==='hi'?'हर समस्या का समाधान — गाइड खोजें, AI से पूछें, संदिग्ध संदेश जाँचें, कैलकुलेटर उपयोग करें या admin को रिपोर्ट करें। सब मुफ़्त।':'Every problem has a solution. Search a guide, ask the AI assistant, check a suspicious message, use calculators, download templates, or report an issue — all free.'}</p>
-  <div class="toolbar" style="max-width:640px;margin:auto"><input id="homeSearch" type="search" placeholder="${esc(t('search'))}" list="searchSuggest"><datalist id="searchSuggest"></datalist>
+  <div class="toolbar" style="max-width:640px;margin:auto"><input id="homeSearch" type="search" aria-label="Search a problem" placeholder="${esc(t('search'))}" list="searchSuggest"><datalist id="searchSuggest"></datalist>
   <button class="btn primary" id="homeSearchBtn">${esc(t('findSolution'))}</button></div>
   <div id="homeSearchMeta" class="muted small"></div>
   <div class="hero-actions"><button class="btn primary" data-nav="ai">🤖 ${esc(t('askAI'))}</button>
   <button class="btn green" data-nav="tools">🕵️ ${esc(t('checkScam'))}</button>
   <button class="btn orange" data-nav="report">🚨 ${esc(t('reportIssue'))}</button></div>
-  <p class="muted">${guides.length} guides • ${categories.length} areas • ${templates.length} templates • Hindi / English</p></section>
+  <p class="muted">${guides.length} guides • ${categories.length} areas • ${templates.length} templates • Hindi interface, English guides</p></section>
   ${ann.announcements.length?`<h2 class="section-title">📢 ${esc(t('announcements'))}</h2>`+ann.announcements.map(a=>`<div class="list-item"><span class="badge">${esc(a.kind)}</span> <strong>${esc(a.title)}</strong><p>${esc(a.body)}</p></div>`).join(''):''}
   <h2 class="section-title">${esc(t('chooseArea'))}</h2>
   <div class="grid">${categories.map(c=>`<article class="card"><h3>${esc(c.icon)} ${esc(c.name)}</h3><p>${esc(c.desc)}</p>
     <button class="btn ghost small-btn" data-cat="${esc(c.id)}">View Guides</button></article>`).join('')}</div>
   <h2 class="section-title">🏛️ Centres</h2>
   <div class="grid">
-    ${[['centres','🏛️ Government Services'],['centres','💰 Financial Centre'],['tools','🛡️ Cybersecurity Centre'],['centres','🎓 Education & Career'],['centres','❤️ Health & Emergency'],['centres','🏠 Daily-Life Centre'],['quiz','🧠 Quiz Centre'],['community','👥 Community & Support']].map(([p,label])=>`<article class="card"><h3>${label}</h3><button class="btn primary small-btn" data-nav="${p}">Open</button></article>`).join('')}
+    ${[['centres','gov','🏛️ Government Services'],['centres','finance','💰 Financial Centre'],['centres','cyber','🛡️ Cybersecurity Centre'],['centres','education','🎓 Education & Career'],['centres','health','❤️ Health & Emergency'],['centres','daily','🏠 Daily-Life Centre'],['quiz','','🧠 Quiz Centre'],['community','','👥 Community & Support']].map(([p,tab,label])=>`<article class="card"><h3>${label}</h3><button class="btn primary small-btn" data-nav="${p}"${tab?` data-centre-target="${tab}"`:''}>Open</button></article>`).join('')}
   </div>
   <h2 class="section-title">${esc(t('templates'))}</h2><div class="grid" id="templateGrid">${templateCards()}</div>
   <h2 class="section-title">${esc(t('helplines'))}</h2>
-  <div class="grid">${helplines.map(h=>`<article class="card"><h3>${esc(h.name)}</h3><p>${esc(h.desc)}</p><a class="btn green" href="tel:${esc(h.number)}">📞 ${esc(h.number)}</a></article>`).join('')}</div>`;
+  <div class="grid">${helplines.map(h=>`<article class="card"><h3>${esc(h.name)}</h3><p>${esc(h.desc)}</p><a class="btn green" href="tel:${esc(h.number)}">📞 ${esc(h.number)}</a>${h.lastVerified?`<p class="muted small">Last verified: ${esc(h.lastVerified)}</p>`:''}</article>`).join('')}</div>`;
   $$('#main [data-cat]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;savedOnly=false;nav('guides');});
   const doSearch=async()=>{
     const q=$('#homeSearch').value.trim();if(!q)return nav('guides');
     sessionStorage.setItem('dhsk-q',q);nav('guides');};
   $('#homeSearchBtn').onclick=doSearch;
   $('#homeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
-  $('#homeSearch').addEventListener('input',async(e)=>{
+  $('#homeSearch').addEventListener('input',debounce(async(e)=>{
     const q=e.target.value.trim();if(q.length<2)return;
     try{const d=await get('/api/search?q='+encodeURIComponent(q));
-      $('#searchSuggest').innerHTML=d.suggestions.map(s=>`<option value="${esc(s)}">`).join('');
-    }catch(_){}});
+      const box=$('#searchSuggest');
+      if(box&&$('#homeSearch')&&$('#homeSearch').value.trim()===q)
+        box.innerHTML=d.suggestions.map(s=>`<option value="${esc(s)}">`).join('');
+    }catch(_){}},300));
   try{
-    const pop=await get('/api/search/popular');
+    const pop=me?await get('/api/search/popular'):{popular:[]};
     const recent=me?(await get('/api/search/history')).history.slice(0,5).map(h=>h.query):JSON.parse(localStorage.getItem('dhsk-recent')||'[]');
     const bits=[];
     if(pop.popular.length)bits.push('Popular: '+pop.popular.map(esc).join(', '));
@@ -435,21 +466,24 @@ document.addEventListener('click',async(e)=>{
 async function renderGuides(){
   const q0=sessionStorage.getItem('dhsk-q')||'';sessionStorage.removeItem('dhsk-q');
   $('#main').innerHTML=`<h1>${esc(t('guides'))}</h1>
-  <div class="toolbar"><input id="guideSearch" type="search" placeholder="${esc(t('search'))}" value="${esc(q0)}">
+  <div class="toolbar"><input id="guideSearch" type="search" aria-label="Search guides" placeholder="${esc(t('search'))}" value="${esc(q0)}">
   <button id="savedFilter" class="btn ${savedOnly?'primary':'ghost'}" type="button">⭐ ${esc(t('saved'))}</button></div>
   <div class="chips" id="guideFilters">
     <button class="chip ${activeCat==='all'?'active':''}" data-filter="all">All</button>
     ${categories.map(c=>`<button class="chip ${activeCat===c.id?'active':''}" data-filter="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</button>`).join('')}
   </div><div id="guideResults"></div>`;
   const draw=async()=>{
-    const q=$('#guideSearch').value.trim();
+    const input=$('#guideSearch');if(!input)return;
+    const q=input.value.trim();
     let list=guides,extra='';
     if(q){
       const d=await get('/api/search?q='+encodeURIComponent(q)+(activeCat!=='all'?'&category='+activeCat:''));
+      // F-10: a superseded search must not overwrite newer results.
+      if(!$('#guideSearch')||$('#guideSearch').value.trim()!==q)return;
       list=d.guides;
       if(!me&&q){const rec=JSON.parse(localStorage.getItem('dhsk-recent')||'[]');localStorage.setItem('dhsk-recent',JSON.stringify([q,...rec.filter(x=>x!==q)].slice(0,5)));}
       const bits=[];
-      if(d.government.length)bits.push('<h3>🏛️ Government</h3>'+d.government.map(s=>`<div class="list-item"><strong>${esc(s.name)}</strong><p>${esc(s.desc)}</p><button class="btn ghost small-btn" data-nav="centres">Open Centre</button></div>`).join(''));
+      if(d.government.length)bits.push('<h3>🏛️ Government</h3>'+d.government.map(s=>`<div class="list-item"><strong>${esc(s.name)}</strong><p>${esc(s.desc)}</p><button class="btn ghost small-btn" data-nav="centres" data-centre-target="gov">Open Centre</button></div>`).join(''));
       if(d.education.length)bits.push('<h3>🎓 Education</h3>'+d.education.map(s=>`<div class="list-item"><strong>${esc(s.title)}</strong> <span class="badge">${esc(s.level)}</span><p>${esc(s.desc)}</p></div>`).join(''));
       if(d.templates.length)bits.push('<h3>📄 Templates</h3><div class="grid">'+d.templates.map(x=>`<article class="card"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><a class="btn primary small-btn" href="/api/templates/${encodeURIComponent(x.id)}/download">Download</a></article>`).join('')+'</div>');
       if(d.related.length)bits.push('<p class="muted">Related: '+d.related.map(r=>esc(r.title)).join(' • ')+'</p>');
@@ -460,17 +494,20 @@ async function renderGuides(){
       :'<p class="muted">'+esc(t('noResults'))+'</p>')+extra;
     bindGuideButtons($('#guideResults'));
   };
-  $('#guideSearch').addEventListener('input',()=>draw().catch(e=>toast(e.message)));
+  $('#guideSearch').addEventListener('input',debounce(()=>draw().catch(e=>toast(e.message)),300));
   $$('#guideFilters [data-filter]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.filter;renderGuides();});
   $('#savedFilter').onclick=()=>{savedOnly=!savedOnly;renderGuides();};
   await draw();
 }
 async function renderCentres(){
+  // F-01: open the tab requested by a home card / search result when set,
+  // otherwise the gov tab. The pending target is consumed once.
+  const startTab=pendingCentreTab||'gov';pendingCentreTab='gov';
   if(!centres)centres=await get('/api/centres');
   const gov=await get('/api/centres/government');
   $('#main').innerHTML=`<h1>${esc(t('centres'))}</h1>
-  <div class="tabs" id="centreTabs">
-    ${[['gov','🏛️ Government'],['finance','💰 Finance'],['cyber','🛡️ Cybersecurity'],['education','🎓 Education'],['health','❤️ Health'],['daily','🏠 Daily Life'],['documents','📄 Documents']].map(([id,label],i)=>`<button class="tab ${i===0?'active':''}" data-centre="${id}" type="button">${label}</button>`).join('')}
+  <div class="tabs" id="centreTabs" role="tablist" aria-label="Centres">
+    ${[['gov','🏛️ Government'],['finance','💰 Finance'],['cyber','🛡️ Cybersecurity'],['education','🎓 Education'],['health','❤️ Health'],['daily','🏠 Daily Life'],['documents','📄 Documents']].map(([id,label])=>`<button class="tab" data-centre="${id}" type="button" role="tab" aria-selected="false">${label}</button>`).join('')}
   </div><div id="centreBody"></div>`;
   const bodies={
     gov:()=>`<div class="warn">${esc(gov.disclaimer)}</div><div class="grid">${gov.services.map(s=>`
@@ -492,7 +529,7 @@ async function renderCentres(){
       <li>Use strong unique passwords and two-step verification.</li></ul>
       <button class="btn green" data-nav="quiz">Take Cyber Safety Quiz</button></div>
       <h3>Guides</h3><div class="grid">${guides.filter(g=>g.category==='tech').map(g=>guideCard(g)).join('')}</div>`,
-    education:()=>`<div class="toolbar"><input id="eduSearch" type="search" placeholder="Search subjects, for example Python, DBMS, interview...">
+    education:()=>`<div class="toolbar"><input id="eduSearch" type="search" aria-label="Search subjects" placeholder="Search subjects, for example Python, DBMS, interview...">
       <select id="eduLevel" style="width:auto"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>All levels</option></select></div>
       <div class="grid" id="eduGrid"></div>
       <div class="row"><button class="btn primary" data-nav="quiz">Practice MCQs in Quiz Centre</button>
@@ -506,11 +543,11 @@ async function renderCentres(){
       <div class="card">${centres.phrases.map(p=>`<p><strong>${esc(p.en)}</strong> — ${esc(p.hi)}</p>`).join('')}
       <p class="muted small">Limited phrase helper only, not full translation.</p></div>
       <h3>Daily-Life Guides</h3><div class="grid">${guides.filter(g=>g.category==='daily').map(g=>guideCard(g)).join('')}</div>`,
-    documents:()=>`<div class="toolbar"><input id="tmplSearch" type="search" placeholder="Search templates and checklists..."></div>
+    documents:()=>`<div class="toolbar"><input id="tmplSearch" type="search" aria-label="Search templates and checklists" placeholder="Search templates and checklists..."></div>
       <div class="grid" id="tmplGrid">${templateCards()}</div>`
   };
   const show=(id)=>{
-    $$('#centreTabs [data-centre]').forEach(b=>b.classList.toggle('active',b.dataset.centre===id));
+    $$('#centreTabs [data-centre]').forEach(b=>{b.classList.toggle('active',b.dataset.centre===id);b.setAttribute('aria-selected',b.dataset.centre===id?'true':'false');});
     $('#centreBody').innerHTML=bodies[id]();
     bindGuideButtons($('#centreBody'));
     if(id==='finance')renderCalculatorSet($('#financeCalcs'),FINANCE_CALCS);
@@ -530,14 +567,17 @@ async function renderCentres(){
       $('#eduSearch').addEventListener('input',draw);$('#eduLevel').addEventListener('change',draw);draw();
     }
     if(id==='documents'){
-      $('#tmplSearch').addEventListener('input',(e)=>{
+      $('#tmplSearch').addEventListener('input',debounce((e)=>{
         const q=e.target.value.toLowerCase();
-        const keep=templates;templates=keep.filter(x=>(x.name+' '+x.desc).toLowerCase().includes(q));
-        $('#tmplGrid').innerHTML=templateCards()||'<p class="muted">'+esc(t('noResults'))+'</p>';templates=keep;});
+        const shown=templates.filter(x=>(x.name+' '+x.desc).toLowerCase().includes(q));
+        $('#tmplGrid').innerHTML=shown.length?shown.map(x=>`<article class="card"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p>
+  <div class="row"><button class="btn ghost small-btn" data-preview-template="${esc(x.id)}">Preview</button>
+  <a class="btn primary small-btn" href="/api/templates/${encodeURIComponent(x.id)}/download">Download</a></div></article>`).join('')
+          :'<p class="muted">'+esc(t('noResults'))+'</p>';},300));
     }
   };
   $$('#centreTabs [data-centre]').forEach(b=>b.onclick=()=>show(b.dataset.centre));
-  show('gov');
+  show(['gov','finance','cyber','education','health','daily','documents'].includes(startTab)?startTab:'gov');
 }
 const FINANCE_CALCS=[
  ['emi','🏦 Loan EMI',[['principal','Loan amount (₹)',100000],['annualRate','Annual interest rate (%)',12],['months','Months',24]]],
@@ -571,7 +611,8 @@ function renderCalculatorSet(box,defs){
 function renderScamChecker(box){
   box.innerHTML=`<div class="card"><h3>🕵️ Scam Checker</h3>
   <p class="muted">Paste a suspicious SMS, WhatsApp or email. Checked on this server against 30 red-flag patterns. Your message is not saved. Result is an assessment, not a guarantee of safety.</p>
-  <textarea id="scamText" rows="6" placeholder="Paste the message here..."></textarea>
+  <div class="warn">⚠️ Never enter passwords, OTPs, PINs, CVV or full payment details here — remove them from the message before pasting.</div>
+  <textarea id="scamText" rows="6" aria-label="Paste the suspicious message here" placeholder="Paste the message here..."></textarea>
   <button id="scamBtn" class="btn primary" type="button">Check Message</button><div id="scamResult"></div></div>`;
   $('#scamBtn').onclick=async()=>{
     try{const d=await post('/api/tools/scam-check',{message:$('#scamText').value});
@@ -614,7 +655,7 @@ async function renderAI(){
   ${me?'Your conversation history is saved in your account.':'Guest conversations are not saved. Log in to keep history.'}
   General educational information only — not medical, legal or financial advice. Never share OTP, PIN or passwords.</p>
   <div class="chips">${suggested.map(s=>`<button class="chip" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-  <div class="card"><div class="chat" id="aiChat">${aiMessages.length?aiMessages.map(m=>aiMsgHtml(m)).join(''):'<p class="muted">👋 '+(lang==='hi'?'नमस्ते! मैं आपकी कैसे मदद करूँ?':'Hello! How can I help you today?')+'</p>'}</div>
+  <div class="card"><div class="chat" id="aiChat">${aiMessages.length?aiMessages.map((m,i)=>aiMsgHtml(m,i)).join(''):'<p class="muted">👋 '+(lang==='hi'?'नमस्ते! मैं आपकी कैसे मदद करूँ?':'Hello! How can I help you today?')+'</p>'}</div>
   <div id="aiLoading" class="muted" hidden>⏳ ${lang==='hi'?'जवाब तैयार हो रहा है...':'Thinking...'}</div>
   <label>Your question<textarea id="aiInput" rows="3" placeholder="${lang==='hi'?'अपना सवाल लिखें...':'Write your question...'}"></textarea></label>
   <div class="row"><button class="btn primary" id="aiSend">Send</button>
@@ -646,7 +687,7 @@ async function renderAI(){
     $$('#aiHistory [data-open-conv]').forEach(b=>b.onclick=async()=>{
       const dd=await get('/api/ai/conversations/'+b.dataset.openConv);
       aiConversationId=dd.conversation.id;
-      aiMessages=dd.messages.map(m=>({role:m.role,content:m.content,messageId:m.id}));
+      aiMessages=dd.messages.map(m=>({role:m.role,content:m.content,messageId:m.id,mode:m.mode}));
       renderAI();});
     $$('#aiHistory [data-del-conv]').forEach(b=>b.onclick=async()=>{
       await del('/api/ai/conversations/'+b.dataset.delConv);toast('Conversation deleted.');renderAI();});
@@ -654,26 +695,45 @@ async function renderAI(){
   const pre=sessionStorage.getItem('dhsk-ai-q');
   if(pre){sessionStorage.removeItem('dhsk-ai-q');$('#aiInput').value=pre;sendAI();}
 }
-function aiMsgHtml(m){
+function aiModeBadge(mode){
+  if(mode==='ai')return `<span class="badge">🤖 Live AI model</span>`;
+  if(mode==='guide-based')return `<span class="badge">📖 Guide-based answer</span>`;
+  return '';
+}
+function aiMsgHtml(m,idx){
   if(m.role==='user')return `<div class="msg user">${esc(m.content)}</div>`;
-  return `<div class="msg assistant">${esc(m.content)}
+  return `<div class="msg assistant">${aiModeBadge(m.mode)}${m.mode==='ai'?'<p class="muted small">Answered by the live AI model — verify important details from official sources.</p>':''}${esc(m.content)}
   ${m.related&&m.related.length?'<div class="row">'+m.related.map(g=>`<button class="btn ghost small-btn" data-guide="${esc(g.id)}">📖 ${esc(g.title)}</button>`).join('')+'</div>':''}
   <div class="row"><button class="btn ghost small-btn" data-ai-copy>Copy Answer</button>
-  <button class="btn ghost small-btn" data-ai-speak>🔊 Listen</button>
+  <button class="btn ghost small-btn" data-ai-speak data-ai-idx="${idx==null?'':idx}">🔊 Listen</button>
   <button class="btn ghost small-btn" data-ai-helpful="1" data-mid="${m.messageId||''}">👍 Helpful</button>
   <button class="btn ghost small-btn" data-ai-helpful="0" data-mid="${m.messageId||''}">👎 Not Helpful</button>
   ${me&&m.messageId?`<button class="btn ghost small-btn" data-ai-report="${m.messageId}">Report Answer</button>`:''}</div></div>`;
+}
+// F-02: AI "Listen" uses the same Guide Suniye safeguards as guides —
+// voice check first, speak the answer text only (never button labels),
+// stop via the shared stop control, and state the 1200-char truncation.
+function aiSpeakAnswer(btn){
+  const idx=Number(btn.dataset.aiIdx);
+  const msg=aiMessages[idx];
+  if(!msg||!msg.content)return toast('Nothing to read aloud.');
+  if(speechState.status==='speaking'&&speechState.guideId==='ai-answer'){
+    stopGuideSpeech();toast('Stopped.');return;
+  }
+  if(!speechSupported()){toast(t('listenUnsupported'));return;}
+  let text=String(msg.content);
+  const truncated=text.length>1200;
+  if(truncated)text=text.slice(0,1200);
+  if(truncated)toast('Reading the first 1,200 characters of this answer.');
+  // Reuse the guide speech pipeline with an answer-only pseudo-guide.
+  startGuideSpeech({id:'ai-answer',title:'AI answer',summary:text,steps:[],dont:'',report:''});
 }
 function bindAiButtons(){
   bindGuideButtons($('#aiChat'));
   $$('#aiChat [data-ai-copy]').forEach(b=>b.onclick=async()=>{
     const text=b.closest('.msg').innerText;
     try{await navigator.clipboard.writeText(text);toast('Answer copied.');}catch(_){toast('Copy failed.');}});
-  $$('#aiChat [data-ai-speak]').forEach(b=>b.onclick=()=>{
-    if(!window.speechSynthesis)return toast('Text-to-speech is not supported in this browser.');
-    stopGuideSpeech();speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(b.closest('.msg').innerText.slice(0,1200));
-    u.lang=lang==='hi'?'hi-IN':'en-IN';speechSynthesis.speak(u);});
+  $$('#aiChat [data-ai-speak]').forEach(b=>b.onclick=()=>aiSpeakAnswer(b));
   $$('#aiChat [data-ai-helpful]').forEach(b=>b.onclick=async()=>{
     try{await post('/api/ai/feedback',{messageId:Number(b.dataset.mid)||null,helpful:b.dataset.aiHelpful==='1'});
       toast('Thanks for your feedback.');}catch(e){toast(e.message);}});
@@ -683,19 +743,23 @@ function bindAiButtons(){
       toast('Reported. Administrator will review.');}catch(e){toast(e.message);}});
 }
 async function sendAI(){
-  const input=$('#aiInput'),message=input.value.trim();if(!message)return;
+  const input=$('#aiInput');if(!input)return;
+  const message=input.value.trim();if(!message)return;
   aiMessages.push({role:'user',content:message});input.value='';
-  $('#aiChat').innerHTML=aiMessages.map(m=>aiMsgHtml(m)).join('');bindAiButtons();
-  $('#aiLoading').hidden=false;$('#aiSend').disabled=true;
+  const chat=$('#aiChat');if(!chat)return;
+  chat.innerHTML=aiMessages.map((m,i)=>aiMsgHtml(m,i)).join('');bindAiButtons();
+  const loading=$('#aiLoading');if(loading)loading.hidden=false;
+  const sendBtn=$('#aiSend');if(sendBtn)sendBtn.disabled=true;
   try{
     const d=await post('/api/ai/chat',{message,conversationId:aiConversationId,language:lang});
     aiConversationId=d.conversationId;
-    aiMessages.push({role:'assistant',content:d.answer,messageId:d.messageId,related:d.relatedGuides});
-    $('#aiChat').innerHTML=aiMessages.map(m=>aiMsgHtml(m)).join('');bindAiButtons();
-    $('#aiChat').scrollTop=$('#aiChat').scrollHeight;
+    aiMessages.push({role:'assistant',content:d.answer,messageId:d.messageId,related:d.relatedGuides,mode:d.mode});
+    const chat2=$('#aiChat');if(!chat2)return;
+    chat2.innerHTML=aiMessages.map((m,i)=>aiMsgHtml(m,i)).join('');bindAiButtons();
+    chat2.scrollTop=chat2.scrollHeight;
     if(d.note)toast(d.note);
   }catch(e){toast(e.message);}
-  finally{$('#aiLoading').hidden=true;const b=$('#aiSend');if(b)b.disabled=false;}
+  finally{const l=$('#aiLoading');if(l)l.hidden=true;const b=$('#aiSend');if(b)b.disabled=false;}
 }
 let quizState=null;
 async function renderQuiz(){
@@ -751,7 +815,8 @@ async function submitQuiz(){
       const box=document.getElementById('quiz-exp-'+det.id);if(!box)return;
       const q=quizState.questions.find(x=>x.id===det.id);
       box.hidden=false;box.textContent=(det.correct?'✅ Correct. ':'❌ Correct answer: '+q.options[det.correctAnswer]+'. ')+(det.explanation||'');});
-    $('#quizResult').innerHTML=`<div class="result"><strong>Your score: ${d.score}/${d.total}</strong>${d.saved?' Saved to your account.':' Log in to save scores.'}</div>`;
+    const resEl=$('#quizResult');if(!resEl)return;
+    resEl.innerHTML=`<div class="result"><strong>Your score: ${d.score}/${d.total}</strong>${d.saved?' Saved to your account.':' Log in to save scores.'}</div>`;
     quizState=null;
   }catch(e){toast(e.message);}
 }
@@ -1069,9 +1134,9 @@ async function renderAdmin(){
   const isAdmin=me.role==='admin';
   $('#main').innerHTML=`<h1>${isAdmin?'Administrator':'Moderator'} Dashboard</h1>
   <div id="adminStats" class="grid stats"></div>
-  <div class="tabs" id="adminTabs">
+  <div class="tabs" id="adminTabs" role="tablist" aria-label="Admin sections">
   ${(isAdmin?[['users','Users'],['feedback','Feedback'],['reports','Reports'],['content','Content'],['announce','Announcements'],['quiz','Quiz'],['moderation','Moderation'],['analytics','Analytics'],['ai','AI'],['security','Security'],['audit','Audit Log']]
-    :[['moderation','Moderation']]).map(([id,label])=>`<button class="tab ${adminTab===id?'active':''}" data-admin-tab="${id}" type="button">${label}</button>`).join('')}
+    :[['moderation','Moderation']]).map(([id,label])=>`<button class="tab ${adminTab===id?'active':''}" data-admin-tab="${id}" type="button" role="tab" aria-selected="${adminTab===id}">${label}</button>`).join('')}
   </div><div id="adminBody"><p class="muted">${esc(t('loading'))}</p></div>`;
   $$('#adminTabs [data-admin-tab]').forEach(b=>b.onclick=()=>{adminTab=b.dataset.adminTab;renderAdmin();});
   if(isAdmin){
@@ -1081,7 +1146,7 @@ async function renderAdmin(){
   }
   const body=$('#adminBody');
   if(adminTab==='users'&&isAdmin){
-    body.innerHTML=`<div class="toolbar"><input id="userSearch" type="search" placeholder="Search users by name or email...">
+    body.innerHTML=`<div class="toolbar"><input id="userSearch" type="search" aria-label="Search users by name or email" placeholder="Search users by name or email...">
     <button class="btn ghost" id="userSearchBtn">Search</button></div>
     <p class="muted small">Email and phone are masked. Block or remove fake/fraudulent users, change roles, or generate a password reset code after verifying identity.</p>
     <div id="adminUsers"></div>`;
