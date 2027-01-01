@@ -11,33 +11,66 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 _tmp = tempfile.mkdtemp(prefix="dhsk-py-test-")
 os.environ["DATABASE_PATH"] = os.path.join(_tmp, "test.db")
 os.environ.pop("AI_API_KEY", None)
+os.environ.pop("APP_ENV", None)
+os.environ.pop("FLASK_ENV", None)
+os.environ.pop("VERCEL", None)
+# Local test fixtures only: explicit demo opt-in with test-chosen passwords.
+os.environ["DEMO_SEED"] = "1"
+os.environ["DEMO_ADMIN_EMAIL"] = "test-admin@example.test"
+os.environ["DEMO_ADMIN_PASSWORD"] = "Admin@123"
+os.environ["DEMO_USER_EMAIL"] = "test-user@example.test"
+os.environ["DEMO_USER_PASSWORD"] = "User@123"
 
 import app as appmod  # noqa: E402
 
 appmod.app.config["TESTING"] = True
 
 
+_client_ip = [0]
+
+
 class Client:
     def __init__(self):
         self.c = appmod.app.test_client()
         self.csrf = None
+        # Distinct fake IP per client: per-IP rate limits (register 20/15min,
+        # login 30/15min) are per test client, so the whole suite sharing
+        # 127.0.0.1 cannot trip them. Tests that assert a rate limit use an
+        # explicit REMOTE_ADDR of their own instead.
+        _client_ip[0] += 1
+        self.ip = f"127.0.1.{_client_ip[0] % 250 + 1}"
+
+    def _env(self):
+        return {"REMOTE_ADDR": self.ip}
 
     def _headers(self):
         if not self.csrf:
-            self.csrf = self.c.get("/api/csrf").get_json()["csrfToken"]
+            self.csrf = self.c.get("/api/csrf", environ_base=self._env()).get_json()["csrfToken"]
         return {"x-csrf-token": self.csrf}
 
+    def _with_csrf_retry(self, method, url, data=None):
+        # Login/register rotate the CSRF token (B-03 session fixation
+        # defence), so a token fetched before login is stale afterwards.
+        # Refresh once and retry on a security-token 403.
+        r = getattr(self.c, method)(url, json=data or {},
+                                    headers=self._headers(), environ_base=self._env())
+        if r.status_code == 403 and "Security token" in r.get_data(as_text=True):
+            self.csrf = None
+            r = getattr(self.c, method)(url, json=data or {},
+                                        headers=self._headers(), environ_base=self._env())
+        return r
+
     def get(self, url):
-        return self.c.get(url)
+        return self.c.get(url, environ_base=self._env())
 
     def post(self, url, data=None):
-        return self.c.post(url, json=data or {}, headers=self._headers())
+        return self._with_csrf_retry("post", url, data)
 
     def patch(self, url, data=None):
-        return self.c.patch(url, json=data or {}, headers=self._headers())
+        return self._with_csrf_retry("patch", url, data)
 
     def delete(self, url):
-        return self.c.delete(url, headers=self._headers())
+        return self._with_csrf_retry("delete", url)
 
 
 def login(email, password):
@@ -48,7 +81,7 @@ def login(email, password):
 
 
 def admin():
-    return login("admin@dukhharta.local", "Admin@123")
+    return login("test-admin@example.test", "Admin@123")
 
 
 _counter = [0]
@@ -68,8 +101,8 @@ class TestPublic(unittest.TestCase):
     def test_health(self):
         r = Client().get("/api/health")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.get_json(), {"status": "ok"})
-        self.assertEqual(Client().get("/health/").get_json(), {"status": "ok"})
+        self.assertEqual(r.get_json(), {"status": "ok", "db": "ok"})
+        self.assertEqual(Client().get("/health/").get_json(), {"status": "ok", "db": "ok"})
 
     def test_login_page_first(self):
         html = Client().get("/").get_data(as_text=True)
@@ -182,7 +215,7 @@ class TestAuth(unittest.TestCase):
 
     def test_duplicate_email_blocked(self):
         cl = Client()
-        r = cl.post("/api/auth/register", {"name": "Dup User", "email": "user@demo.local", "password": "Passw0rd1"})
+        r = cl.post("/api/auth/register", {"name": "Dup User", "email": "test-user@example.test", "password": "Passw0rd1"})
         self.assertEqual(r.status_code, 409)
 
     def test_weak_password_rejected(self):
@@ -190,12 +223,12 @@ class TestAuth(unittest.TestCase):
         self.assertEqual(r.status_code, 400)
 
     def test_wrong_password(self):
-        r = Client().post("/api/auth/login", {"email": "user@demo.local", "password": "Wrong123"})
+        r = Client().post("/api/auth/login", {"email": "test-user@example.test", "password": "Wrong123"})
         self.assertEqual(r.status_code, 401)
 
     def test_guest_admin_401_user_403(self):
         self.assertEqual(Client().get("/api/admin/stats").status_code, 401)
-        self.assertEqual(login("user@demo.local", "User@123").get("/api/admin/stats").status_code, 403)
+        self.assertEqual(login("test-user@example.test", "User@123").get("/api/admin/stats").status_code, 403)
         self.assertEqual(Client().get("/api/dashboard").status_code, 401)
 
     def test_admin_login_stats(self):
@@ -468,7 +501,7 @@ class TestModalRegression(unittest.TestCase):
                      "/sw.js", "/style.css", "/app.js"):
             self.assertEqual(Client().get(path).status_code, 200, path)
         # Service-worker cache must be bumped so browsers drop the old CSS.
-        self.assertIn("dhsk-py-v5", Client().get("/sw.js").get_data(as_text=True))
+        self.assertIn("dhsk-py-v6", Client().get("/sw.js").get_data(as_text=True))
 
 
 class TestActionPlans(unittest.TestCase):
@@ -483,7 +516,7 @@ class TestActionPlans(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.a, _ea, _ua = fresh_user()
-        cls.b = login("user@demo.local", "User@123")
+        cls.b = login("test-user@example.test", "User@123")
 
     def make_plan(self, cl, guide="pan-card"):
         r = cl.post("/api/action-plans", {"guideId": guide})
@@ -623,7 +656,7 @@ class TestGuideSuniye(unittest.TestCase):
         css = Client().get("/style.css").get_data(as_text=True)
         self.assertTrue(css.startswith("[hidden]{display:none!important}"))
         self.assertIn(".listen-box", css)
-        self.assertIn("dhsk-py-v5", Client().get("/sw.js").get_data(as_text=True))
+        self.assertIn("dhsk-py-v6", Client().get("/sw.js").get_data(as_text=True))
 
     def test_pure_helpers_known_values_in_node(self):
         node = shutil.which("node")
@@ -712,7 +745,7 @@ console.log(JSON.stringify(buildGuideSpeechChunks(guide,'en')));
                        "e.error==='canceled'||e.error==='interrupted'",
                        "(!speechState.failed&&speechState.voiceAvailable)?'done':'failed'"):
             self.assertIn(needle, js, needle)
-        self.assertIn("dhsk-py-v5", Client().get("/sw.js").get_data(as_text=True))
+        self.assertIn("dhsk-py-v6", Client().get("/sw.js").get_data(as_text=True))
 
         node = shutil.which("node")
         if not node:
