@@ -75,7 +75,9 @@
     "Keep screenshots, SMS and bank statements in one folder for the bank and police."
    ],
    "dont": "Do not pay a “recovery agent” who promises to return the money for a fee.",
-   "report": "1930 and cybercrime.gov.in"
+   "report": "1930 and cybercrime.gov.in",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Scam methods change quickly — verify the current steps with your bank or the official helpline before acting."
   },
   {
    "id": "fake-kyc",
@@ -90,7 +92,9 @@
     "Warn family members who may receive the same message."
    ],
    "dont": "Never share OTP, CVV, PIN or full card number with anyone.",
-   "report": "Your bank and 1930"
+   "report": "Your bank and 1930",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Scam methods change quickly — verify the current steps with your bank or the official helpline before acting."
   },
   {
    "id": "whatsapp-hack",
@@ -105,7 +109,9 @@
     "Review profile photo, about text and blocked contacts."
    ],
    "dont": "Do not give the 6-digit code to any caller, even if they claim to be support.",
-   "report": "WhatsApp Help Centre in the app"
+   "report": "WhatsApp Help Centre in the app",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Scam methods change quickly — verify the current steps with your bank or the official helpline before acting."
   },
   {
    "id": "fake-job",
@@ -120,7 +126,9 @@
     "Report the post and save screenshots as proof."
    ],
    "dont": "Do not send Aadhaar, bank details or money to an unverified recruiter.",
-   "report": "1930 and the job platform report button"
+   "report": "1930 and the job platform report button",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Scam methods change quickly — verify the current steps with your bank or the official helpline before acting."
   },
   {
    "id": "password-2fa",
@@ -135,7 +143,9 @@
     "Review active sessions and log out unknown devices."
    ],
    "dont": "Do not reuse your date of birth, phone number or the same password everywhere.",
-   "report": "Account security settings of each service"
+   "report": "Account security settings of each service",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Scam methods change quickly — verify the current steps with your bank or the official helpline before acting."
   },
   {
    "id": "sim-swap",
@@ -150,7 +160,9 @@
     "Report the incident on 1930 and keep the complaint number."
    ],
    "dont": "Do not ignore a sudden SIM failure if OTP messages also stop.",
-   "report": "Telecom operator, your bank and 1930"
+   "report": "Telecom operator, your bank and 1930",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Scam methods change quickly — verify the current steps with your bank or the official helpline before acting."
   },
   {
    "id": "deepfake",
@@ -165,7 +177,9 @@
     "Save the number and recording details and report the attempt."
    ],
    "dont": "Do not trust voice or face alone when money is requested urgently.",
-   "report": "1930"
+   "report": "1930",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Scam methods change quickly — verify the current steps with your bank or the official helpline before acting."
   },
   {
    "id": "resume",
@@ -180,7 +194,9 @@
     "Keep it to one page, check spelling, and save as PDF."
    ],
    "dont": "Do not copy skills or projects you cannot explain.",
-   "report": "Use the Resume template on this site"
+   "report": "Use the Resume template on this site",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General career guidance only. Verify eligibility, dates and fees on the official notification before applying or paying."
   },
   {
    "id": "interview",
@@ -195,7 +211,9 @@
     "Day 6: mock interview aloud. Day 7: documents, dress and route check."
    ],
    "dont": "Do not memorise answers word for word; understand them.",
-   "report": "Ask a friend or teacher for a mock interview"
+   "report": "Ask a friend or teacher for a mock interview",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General career guidance only. Verify eligibility, dates and fees on the official notification before applying or paying."
   },
   {
    "id": "linkedin",
@@ -210,7 +228,9 @@
     "Connect with classmates, teachers and people in your field, and post project updates."
    ],
    "dont": "Do not add fake jobs, fake certificates or copied achievements.",
-   "report": "LinkedIn Help Centre"
+   "report": "LinkedIn Help Centre",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General career guidance only. Verify eligibility, dates and fees on the official notification before applying or paying."
   },
   {
    "id": "freelancing",
@@ -225,7 +245,9 @@
     "Ask for a review and save the work in your portfolio."
    ],
    "dont": "Do not start large unpaid work on a promise of future payment.",
-   "report": "Report cheating on the platform where you found the client"
+   "report": "Report cheating on the platform where you found the client",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General career guidance only. Verify eligibility, dates and fees on the official notification before applying or paying."
   },
   {
    "id": "internship",
@@ -240,7 +262,9 @@
     "Keep the offer letter and supervisor details safely."
    ],
    "dont": "Do not pay for a certificate-only internship with no real work.",
-   "report": "Your college placement cell"
+   "report": "Your college placement cell",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General career guidance only. Verify eligibility, dates and fees on the official notification before applying or paying."
   },
   {
    "id": "python-roadmap",
@@ -255,7 +279,9 @@
     "Practise 30 minutes daily and revise weekly instead of only watching videos."
    ],
    "dont": "Do not jump to advanced frameworks before the basics are clear.",
-   "report": "Use the Study Planner template on this site"
+   "report": "Use the Study Planner template on this site",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General study guidance only. Verify exam dates, syllabus and fees on the official notification."
   },
   {
    "id": "english-speaking",
@@ -270,7 +296,9 @@
     "Find one speaking partner or group and stay consistent."
    ],
    "dont": "Do not wait to become perfect before you start speaking.",
-   "report": "Your school, college or local library group"
+   "report": "Your school, college or local library group",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General study guidance only. Verify exam dates, syllabus and fees on the official notification."
   },
   {
    "id": "exam-focus",
@@ -285,7 +313,9 @@
     "Sleep properly before the exam; keep documents ready."
    ],
    "dont": "Do not study all night and skip sleep before the exam.",
-   "report": "Talk to your teacher if you feel stuck"
+   "report": "Talk to your teacher if you feel stuck",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General study guidance only. Verify exam dates, syllabus and fees on the official notification."
   },
   {
    "id": "emi",
@@ -300,7 +330,9 @@
     "Read the agreement and keep a copy before signing."
    ],
    "dont": "Do not borrow to repay another loan without a written plan.",
-   "report": "Your bank and RBI complaint portal if mis-sold"
+   "report": "Your bank and RBI complaint portal if mis-sold",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General financial education only, not financial advice. Verify interest rates, charges and terms with the bank or institution before deciding."
   },
   {
    "id": "budget",
@@ -315,7 +347,9 @@
     "Review and adjust the split to your real rent and fees."
    ],
    "dont": "Do not copy the split blindly if rent or fees are higher; adjust honestly.",
-   "report": "Use the Budget Planner template on this site"
+   "report": "Use the Budget Planner template on this site",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General financial education only, not financial advice. Verify interest rates, charges and terms with the bank or institution before deciding."
   },
   {
    "id": "bank-charge",
@@ -330,7 +364,9 @@
     "Keep statements and replies until the money is resolved."
    ],
    "dont": "Do not share OTP with anyone claiming to reverse a charge.",
-   "report": "Your bank, then RBI Ombudsman if unresolved"
+   "report": "Your bank, then RBI Ombudsman if unresolved",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General financial education only, not financial advice. Verify interest rates, charges and terms with the bank or institution before deciding."
   },
   {
    "id": "aadhaar-update",
@@ -345,7 +381,9 @@
     "Download the updated e-Aadhaar only from uidai.gov.in after approval."
    ],
    "dont": "Do not give Aadhaar copies to unknown shops or websites.",
-   "report": "UIDAI helpline 1947"
+   "report": "UIDAI helpline 1947",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Rules, fees and documents change — verify on the official website before applying."
   },
   {
    "id": "pan-card",
@@ -360,7 +398,9 @@
     "Check the delivered card and report errors quickly."
    ],
    "dont": "Do not pay extra to agents who promise instant PAN on WhatsApp.",
-   "report": "Official PAN portal helpdesk"
+   "report": "Official PAN portal helpdesk",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Rules, fees and documents change — verify on the official website before applying."
   },
   {
    "id": "voter-id",
@@ -375,7 +415,9 @@
     "Verify your name in the electoral roll before election day."
    ],
    "dont": "Do not pay anyone to add your name to the voter list.",
-   "report": "Election Commission helpline 1950"
+   "report": "Election Commission helpline 1950",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Rules, fees and documents change — verify on the official website before applying."
   },
   {
    "id": "passport",
@@ -390,7 +432,9 @@
     "Track status on the official portal using your file number."
    ],
    "dont": "Do not use agents who promise a passport without verification.",
-   "report": "Passport Seva helpline 1800-258-1800"
+   "report": "Passport Seva helpline 1800-258-1800",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General guidance only. Rules, fees and documents change — verify on the official website before applying."
   },
   {
    "id": "sleep",
@@ -405,7 +449,9 @@
     "If sleep problems continue for weeks, consult a doctor."
    ],
    "dont": "Do not self-medicate with sleeping pills.",
-   "report": "A qualified doctor; Tele-MANAS 14416 for mental health support"
+   "report": "A qualified doctor; Tele-MANAS 14416 for mental health support",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General health awareness only. This is not medical advice — consult a qualified doctor for diagnosis or treatment."
   },
   {
    "id": "eye-care",
@@ -420,7 +466,9 @@
     "Get an eye check if headache or blur continues."
    ],
    "dont": "Do not ignore persistent pain, redness or vision change.",
-   "report": "An eye specialist"
+   "report": "An eye specialist",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General health awareness only. This is not medical advice — consult a qualified doctor for diagnosis or treatment."
   },
   {
    "id": "digital-addiction",
@@ -435,7 +483,9 @@
     "Review progress weekly without guilt; adjust one habit at a time."
    ],
    "dont": "Do not rely only on willpower; change the environment.",
-   "report": "Tele-MANAS 14416 if it affects daily life"
+   "report": "Tele-MANAS 14416 if it affects daily life",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General health awareness only. This is not medical advice — consult a qualified doctor for diagnosis or treatment."
   },
   {
    "id": "electricity-bill",
@@ -450,7 +500,9 @@
     "Keep past bills to show the pattern."
    ],
    "dont": "Do not pay a stranger who offers to “reduce” your bill for cash.",
-   "report": "Your electricity distribution company helpline"
+   "report": "Your electricity distribution company helpline",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General everyday guidance only. Verify important details with the concerned office or a trusted professional."
   },
   {
    "id": "online-shopping",
@@ -465,7 +517,9 @@
     "Escalate on the National Consumer Helpline if unresolved."
    ],
    "dont": "Do not click refund links sent on WhatsApp or SMS.",
-   "report": "National Consumer Helpline 1915"
+   "report": "National Consumer Helpline 1915",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General everyday guidance only. Verify important details with the concerned office or a trusted professional."
   },
   {
    "id": "mobile-slow",
@@ -480,7 +534,9 @@
     "If still slow, back up data before any factory reset."
    ],
    "dont": "Do not install “cleaner” apps from unknown links.",
-   "report": "Official service centre of your phone brand"
+   "report": "Official service centre of your phone brand",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General everyday guidance only. Verify important details with the concerned office or a trusted professional."
   },
   {
    "id": "overthinking",
@@ -495,7 +551,9 @@
     "Talk to a trusted person; seek help if it affects sleep or study."
    ],
    "dont": "Do not compare your full life with someone else’s highlight posts.",
-   "report": "Tele-MANAS 14416"
+   "report": "Tele-MANAS 14416",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General wellbeing information only. If you feel unsafe or overwhelmed, reach out to a trusted person or a helpline promptly."
   },
   {
    "id": "procrastination",
@@ -510,7 +568,9 @@
     "Plan tomorrow’s first task before sleeping."
    ],
    "dont": "Do not wait for motivation before starting.",
-   "report": "A friend or study partner for accountability"
+   "report": "A friend or study partner for accountability",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General wellbeing information only. If you feel unsafe or overwhelmed, reach out to a trusted person or a helpline promptly."
   },
   {
    "id": "online-fir",
@@ -525,7 +585,9 @@
     "Follow up with that number; escalate to senior officers if refused."
    ],
    "dont": "Do not add false details or exaggerate; it weakens your case.",
-   "report": "Emergency 112; your local police station"
+   "report": "Emergency 112; your local police station",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General legal information only, not legal advice. For your specific case, consult a qualified lawyer or the free legal aid helpline."
   },
   {
    "id": "rti",
@@ -540,7 +602,9 @@
     "File first appeal if no reply in the prescribed time."
    ],
    "dont": "Do not ask for personal data of other citizens through RTI.",
-   "report": "Central Information Commission guidance"
+   "report": "Central Information Commission guidance",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General legal information only, not legal advice. For your specific case, consult a qualified lawyer or the free legal aid helpline."
   },
   {
    "id": "legal-aid",
@@ -555,7 +619,9 @@
     "Keep copies of every paper you submit."
    ],
    "dont": "Do not pay middlemen for free legal aid.",
-   "report": "NALSA helpline 15100"
+   "report": "NALSA helpline 15100",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General legal information only, not legal advice. For your specific case, consult a qualified lawyer or the free legal aid helpline."
   },
   {
    "id": "tenant-rights",
@@ -570,7 +636,9 @@
     "Take legal advice before withholding rent or vacating suddenly."
    ],
    "dont": "Do not sign a blank or unread agreement.",
-   "report": "District Legal Services Authority, 15100"
+   "report": "District Legal Services Authority, 15100",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General legal information only, not legal advice. For your specific case, consult a qualified lawyer or the free legal aid helpline."
   },
   {
    "id": "udyam",
@@ -585,7 +653,9 @@
     "Update details if your business address or activity changes."
    ],
    "dont": "Udyam registration is free; do not pay fake websites.",
-   "report": "Udyam portal helpdesk"
+   "report": "Udyam portal helpdesk",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General business guidance only. Verify registration rules, fees and tax requirements on the official portal before acting."
   },
   {
    "id": "gst-basics",
@@ -600,7 +670,9 @@
     "Take help from a qualified tax professional for your case."
    ],
    "dont": "Do not buy or sell using another person’s GST number.",
-   "report": "GST helpdesk 1800-103-4786"
+   "report": "GST helpdesk 1800-103-4786",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General business guidance only. Verify registration rules, fees and tax requirements on the official portal before acting."
   },
   {
    "id": "google-business",
@@ -615,7 +687,9 @@
     "Never post customer phone numbers or private details publicly."
    ],
    "dont": "Do not buy fake reviews; it can get the profile suspended.",
-   "report": "Google Business Profile Help Centre"
+   "report": "Google Business Profile Help Centre",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General business guidance only. Verify registration rules, fees and tax requirements on the official portal before acting."
   },
   {
    "id": "shop-upi",
@@ -630,7 +704,9 @@
     "Reconcile daily UPI totals with your sales register."
    ],
    "dont": "A screenshot is not proof of payment.",
-   "report": "Your bank and 1930 for fraud"
+   "report": "Your bank and 1930 for fraud",
+   "lastReviewed": "2027-01-01",
+   "disclaimer": "General business guidance only. Verify registration rules, fees and tax requirements on the official portal before acting."
   }
  ],
  "templates": [
@@ -689,52 +765,62 @@
   {
    "name": "Emergency",
    "number": "112",
-   "desc": "Police, fire and medical emergency"
+   "desc": "Police, fire and medical emergency",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Cyber Fraud",
    "number": "1930",
-   "desc": "Online money fraud reporting"
+   "desc": "Online money fraud reporting",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Women Helpline",
    "number": "1091",
-   "desc": "Help for women in distress"
+   "desc": "Help for women in distress",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Child Helpline",
    "number": "1098",
-   "desc": "Help for children"
+   "desc": "Help for children",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Ambulance",
    "number": "108",
-   "desc": "Medical emergency ambulance"
+   "desc": "Medical emergency ambulance",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Tele-MANAS",
    "number": "14416",
-   "desc": "Mental health support"
+   "desc": "Mental health support",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Free Legal Aid (NALSA)",
    "number": "15100",
-   "desc": "Legal services authority"
+   "desc": "Legal services authority",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Senior Citizens",
    "number": "14567",
-   "desc": "Elder helpline"
+   "desc": "Elder helpline",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Railway Enquiry",
    "number": "139",
-   "desc": "Train and railway help"
+   "desc": "Train and railway help",
+   "lastVerified": "2027-01-01"
   },
   {
    "name": "Consumer Helpline",
    "number": "1915",
-   "desc": "Consumer complaints"
+   "desc": "Consumer complaints",
+   "lastVerified": "2027-01-01"
   }
  ],
  "scamPatterns": [
