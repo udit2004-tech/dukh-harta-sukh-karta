@@ -4,7 +4,7 @@
 **Live:** https://dukharta.pythonanywhere.com/
 **Removes Sorrow, Brings Happiness**
 
-AI-powered public help and problem-solving platform in **Hindi and English**,
+AI-powered public help and problem-solving platform with a Hindi interface and English guides,
 converted from the Node.js/Express v2 project to **Python + Flask** so it can
 run on PythonAnywhere free hosting. The frontend, API contract and all v2
 features are preserved; the Node project remains untouched as backup.
@@ -21,9 +21,9 @@ python app.py
 ```
 
 Open http://localhost:5000 — the first page is the premium login page.
-Guest read-only browse also works.
+Guest browse (no account needed) also works.
 
-Tests (60 automated tests, no extra test dependency):
+Tests (95 automated tests, no extra test dependency):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -45,16 +45,20 @@ python app.py
 python -m unittest discover -s tests -v
 ```
 
-## Demo logins (testing only — change before launch)
+## Administrator and local demo accounts
 
-| Role | Email | Password |
-|---|---|---|
-| Administrator | `admin@dukhharta.local` | `Admin@123` |
-| Demo user | `user@demo.local` | `User@123` |
+There are no default or demo logins in production. The real administrator
+account is created only when both `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set
+in the environment (choose a long password only you know; never commit it).
 
-Set `ADMIN_EMAIL` / `ADMIN_PASSWORD` environment variables before public
-launch. If the demo admin already exists in your database, change its
-password from My Dashboard or start from a fresh database.
+For local development only, you may opt in to demo accounts by setting
+`DEMO_SEED=1` together with `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD` and/or
+`DEMO_USER_EMAIL` / `DEMO_USER_PASSWORD` using passwords you choose yourself.
+Demo seeding is ignored completely when `APP_ENV=production` (or on Vercel),
+even if `DEMO_SEED=1` is set by mistake. Never enable it on a public host.
+
+In production the app refuses to start unless `SECRET_KEY` is a strong
+random value of at least 32 characters.
 
 ## What's inside
 
@@ -77,8 +81,9 @@ Set these in PythonAnywhere **Web tab → Environment variables** (see
 | Variable | Purpose |
 |---|---|
 | `SECRET_KEY` | Session signing secret (long random value) |
-| `APP_ENV=production` | Secure session cookie |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Real administrator account |
+| `APP_ENV=production` | Production mode: secure session cookie, HSTS, demo seeding disabled, strong `SECRET_KEY` required |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Real administrator account (both required; no defaults) |
+| `DEMO_SEED=1` + `DEMO_*` | Local-only demo accounts with your own passwords; ignored in production |
 | `DATABASE_PATH` | SQLite file path (persistent on PythonAnywhere) |
 | `SITE_NAME`, `SITE_TAGLINE` | Rename site in one place |
 | `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL` | Optional external AI (backend only) |
@@ -105,7 +110,7 @@ asks for OTP, PIN, bank passwords or Aadhaar numbers.
 See **DEPLOY_PYTHONANYWHERE.md**. Important: PythonAnywhere free allows
 **one web app per account** — the existing `nexoracrm` account already
 hosts NEXORA CRM, so this site needs a **separate free account**
-(suggested username `dukhharta` → `dukhharta.pythonanywhere.com`).
+(suggested username `dukharta` → `dukharta.pythonanywhere.com`).
 
 ## Folder structure
 
@@ -115,6 +120,8 @@ calculators.py          Pure tested financial calculators
 content.json            Seed data extracted from Node v2 (guides, centres, quiz…)
 static/                 Frontend SPA (index.html, app.js, style.css, logo, PWA)
 tests/test_app.py       60 automated tests
+tests/test_p0_security.py 10 P0 security regression tests
+tests/test_phase4.py      25 Phase 4 regression tests
 wsgi.py                 PythonAnywhere WSGI entry (edit username inside)
 requirements.txt        Flask only
 DEPLOY_PYTHONANYWHERE.md Free publishing guide
@@ -171,7 +178,7 @@ intro/labels — it is not a full Hindi translation of guide bodies.
 Voice availability and quality depend on the device/browser; browsers
 without speech support show a clear message instead of a dead button.
 Guests and logged-in users can both listen. No backend/DB change.
-Service-worker cache bumped to `dhsk-py-v5`. Suite: **60 automated
+Service-worker cache bumped to `dhsk-py-v5`. Suite: **95 automated
 tests**, including frontend-wiring and node known-value checks of the
 spoken-text builder/chunker (step numbering, chunk limits, empty
 guide, language mapping, speed options), plus a no-voice truthfulness
