@@ -1,7 +1,7 @@
 # Features — Dukh Harta, Sukh Karta (Python Edition)
 
 Converted from Node.js/Express v2 to Python/Flask + stdlib sqlite3 for
-PythonAnywhere. Same frontend SPA and API contract; **60 automated tests**.
+PythonAnywhere. Same frontend SPA and API contract; **95 automated tests** (60 baseline + 10 P0 + 25 Phase 4).
 
 ## Feature parity with Node v2 (implemented and tested)
 - Premium login first, register/login/logout/guest, change password,
@@ -34,7 +34,7 @@ PythonAnywhere. Same frontend SPA and API contract; **60 automated tests**.
   Honest limit: guide bodies are English, so Hindi mode is a Hindi
   voice for the same text plus Hindi labels, not full translation;
   voice availability depends on device/browser. No backend/DB
-  change; service-worker cache dhsk-py-v4.
+  change; service-worker cache dhsk-py-v6.
 - User dashboard: profile (initials/colour), account-saved guides,
   recently viewed, search/AI/calculator/download history, notifications
   read/unread/preferences, activity, privacy settings.
