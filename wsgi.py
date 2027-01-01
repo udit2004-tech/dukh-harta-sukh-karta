@@ -2,14 +2,14 @@
 
 In the PythonAnywhere Web tab, edit the WSGI configuration file so it
 imports `application` from this project. Replace YOUR_USERNAME below
-with your PythonAnywhere username (suggested: dukhharta), and set the
+with your PythonAnywhere username (suggested: dukharta), and set the
 project folder name if you uploaded it with a different name.
 """
 import os
 import sys
 
 # --- EDIT THESE TWO LINES FOR PYTHONANYWHERE ---
-USERNAME = "YOUR_USERNAME"          # e.g. "dukhharta"
+USERNAME = "YOUR_USERNAME"          # e.g. "dukharta"
 PROJECT_FOLDER = "dukh-harta-sukh-karta-python"
 # ----------------------------------------------
 
