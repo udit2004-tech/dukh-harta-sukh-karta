@@ -501,7 +501,7 @@ class TestModalRegression(unittest.TestCase):
                      "/sw.js", "/style.css", "/app.js"):
             self.assertEqual(Client().get(path).status_code, 200, path)
         # Service-worker cache must be bumped so browsers drop the old CSS.
-        self.assertIn("dhsk-py-v6", Client().get("/sw.js").get_data(as_text=True))
+        self.assertIn("dhsk-py-v7", Client().get("/sw.js").get_data(as_text=True))
 
 
 class TestActionPlans(unittest.TestCase):
@@ -656,7 +656,7 @@ class TestGuideSuniye(unittest.TestCase):
         css = Client().get("/style.css").get_data(as_text=True)
         self.assertTrue(css.startswith("[hidden]{display:none!important}"))
         self.assertIn(".listen-box", css)
-        self.assertIn("dhsk-py-v6", Client().get("/sw.js").get_data(as_text=True))
+        self.assertIn("dhsk-py-v7", Client().get("/sw.js").get_data(as_text=True))
 
     def test_pure_helpers_known_values_in_node(self):
         node = shutil.which("node")
@@ -745,7 +745,7 @@ console.log(JSON.stringify(buildGuideSpeechChunks(guide,'en')));
                        "e.error==='canceled'||e.error==='interrupted'",
                        "(!speechState.failed&&speechState.voiceAvailable)?'done':'failed'"):
             self.assertIn(needle, js, needle)
-        self.assertIn("dhsk-py-v6", Client().get("/sw.js").get_data(as_text=True))
+        self.assertIn("dhsk-py-v7", Client().get("/sw.js").get_data(as_text=True))
 
         node = shutil.which("node")
         if not node:
