@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## Unreleased (Phase 5)
 
+- Phase 4 deployed live (2027-01-02): service worker cache bumped to
+  `dhsk-py-v7` so returning visitors receive the Phase 4 frontend instead
+  of the cached P0 shell.
+
 - Added MIT License (`LICENSE`).
 - Added `CONTRIBUTING.md` and this changelog.
 - Added GitHub Actions CI (`.github/workflows/ci.yml`): runs the test
