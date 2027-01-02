@@ -1,6 +1,6 @@
 /* Service worker: caches static shell + saved-guide data only.
    Never caches /api/ private responses (account, AI, feedback, reports). */
-const CACHE = 'dhsk-py-v6';
+const CACHE = 'dhsk-py-v7';
 const STATIC = ['/', '/index.html', '/style.css', '/app.js', '/logo.svg', '/favicon.svg', '/manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(STATIC)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
