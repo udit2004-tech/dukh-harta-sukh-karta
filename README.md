@@ -10,10 +10,8 @@ run on PythonAnywhere free hosting. The frontend, API contract and all v2
 features are preserved; the Node project remains untouched as backup.
 
 Current status (verified 2027-01-02): 38 guides, 14 templates and 10 helplines.
-Production is running the P0 security release deployed on 2027-01-01. The
-Phase 4 update in this repository is tested locally (95 automated tests in
-total) and its production deployment is deferred pending owner review, so
-Phase 4 changes should not be described as live yet.
+The Phase 4 update was deployed live on 2027-01-02 and is verified by
+95 automated tests.
 
 ## Quick start (local)
 
